@@ -67,7 +67,7 @@ a:hover { color: #ffa657; }
   padding: 0.35rem 0.65rem; border-radius: 6px;
 }
 .topnav a:hover { color: var(--text); background: var(--surface); }
-@media (max-width: 720px) { .topnav a:not(.gh):not(.wiki) { display: none; } }
+@media (max-width: 720px) { .topnav a:not(.gh):not(.wiki):not(.viewer) { display: none; } }
 
 /* ---------- organisation band ---------- */
 .org { background: var(--surface); border-bottom: 1px solid var(--hairline); }

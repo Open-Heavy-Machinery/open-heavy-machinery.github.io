@@ -14,7 +14,7 @@ Plain HTML and CSS, served by GitHub Pages from `main`. There is no build step a
 | `assets/site.css` | Shared styles. The palette and type are defined once in `:root` |
 | `assets/logo/` | The logo as SVG, PNG and JPG (mark, light mark, icon, wordmarks), its inline HTML ready to paste, and the palette, on a page of its own (`assets/logo/index.html`) |
 
-Every page links to the wiki, in its top bar and its footer. The wiki is a repository of its own, [`open-wiki`](https://github.com/Open-Heavy-Machinery/open-wiki), served by GitHub Pages at [`/open-wiki/`](https://open-heavy-machinery.github.io/open-wiki/); its links are absolute, because it is not in this repository.
+Every page links to open-rig's viewer, served by GitHub Pages at [`/open-rig/`](https://open-heavy-machinery.github.io/open-rig/) from its own repository, and to the wiki, in its top bar and its footer. The wiki is a repository of its own, [`open-wiki`](https://github.com/Open-Heavy-Machinery/open-wiki), served by GitHub Pages at [`/open-wiki/`](https://open-heavy-machinery.github.io/open-wiki/); its links are absolute, because it is not in this repository.
 
 Each page has its own social card (`og-card.png`, `open-tick/og-card.png`, `open-crank/og-card.png`).
 
