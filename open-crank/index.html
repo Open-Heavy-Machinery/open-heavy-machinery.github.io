@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/open-crank/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="open-crank v0.5.0: engine speed through a hydraulic load step with the reference engine ECU on a real board (a v0.4.0 run), and where its injections landed">
+  <meta property="og:image:alt" content="open-crank v0.6.0: engine speed through a hydraulic load step with the reference engine ECU on a real board (a v0.4.0 run), and where its injections landed">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="../assets/site.css">
@@ -60,10 +60,10 @@
     <div class="hero" id="top">
       <div class="wrap">
         <div>
-          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crank · v0.5.0<span class="long"> · two engines on one machine</span></div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crank · v0.6.0<span class="long"> · a marine two-stroke</span></div>
           <h1>A heavy-duty diesel that <em>answers back.</em></h1>
           <p class="lede">
-            Connect your own firmware over <strong>J1939</strong> and practise against an engine you could never keep at home. <strong>open-crank</strong> simulates the engine, its ECU and its hydraulic load: develop, test and break your controller on a laptop, in CI and on a cheap STM32G431 board today. Or be the engine's own ECU: since v0.4 your firmware can read the crank and cam and fire the injectors. Since v0.5 a machine can have two engines, which find each other by J1939 address claiming. No engine required.
+            Connect your own firmware over <strong>J1939</strong> and practise against an engine you could never keep at home. <strong>open-crank</strong> simulates the engine, its ECU and its hydraulic load: develop, test and break your controller on a laptop, in CI and on a cheap STM32G431 board today. Or be the engine's own ECU: since v0.4 your firmware can read the crank and cam and fire the injectors. Since v0.5 a machine can have two engines, which find each other by J1939 address claiming, and since v0.6 there is a ship's two-stroke on its propeller, for the bridge's remote control. No engine required.
           </p>
           <div class="cta">
             <a class="btn primary" href="https://github.com/Open-Heavy-Machinery/open-crank">
@@ -109,9 +109,9 @@
 
     <section id="today" aria-labelledby="today-h">
       <div class="wrap">
-        <div class="kicker">// what runs today · v0.5.0</div>
+        <div class="kicker">// what runs today · v0.6.0</div>
         <h2 id="today-h">A complete control loop, on the bus, in CI.</h2>
-        <p class="intro">A Level 1 machine: a controller asks a simulated engine for speed over J1939 while a hydraulic hoist loads it, and tests prove what happens, also when the bus, the engine or the controller itself fails. Since version 0.1 the controller runs on a real board (0.2), an acceptance suite grades any controller by its frames (0.2.1), the board is tested with one command (0.2.2), faults are injected and their reactions traced to safety requirements (0.3.1), every run writes its frames (0.3.2), and the controller reports its own faults (0.3.3). Since 0.4 there is a second way to use it: <a href="#level2">Level 2</a>, your firmware as the engine ECU. Since 0.5 the machines are profiles, and a machine can run two engines on one bus. Every claim below points at the code that backs it.</p>
+        <p class="intro">A Level 1 machine: a controller asks a simulated engine for speed over J1939 while a hydraulic hoist loads it, and tests prove what happens, also when the bus, the engine or the controller itself fails. Since version 0.1 the controller runs on a real board (0.2), an acceptance suite grades any controller by its frames (0.2.1), the board is tested with one command (0.2.2), faults are injected and their reactions traced to safety requirements (0.3.1), every run writes its frames (0.3.2), and the controller reports its own faults (0.3.3). Since 0.4 there is a second way to use it: <a href="#level2">Level 2</a>, your firmware as the engine ECU. Since 0.5 the machines are profiles, and a machine can run two engines on one bus. Since 0.6 a second kind of engine, a marine two-stroke, runs on the same bench through one plant interface. Every claim below points at the code that backs it.</p>
         <div class="grid">
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 12V5"/><circle cx="12" cy="5" r="1.5" fill="currentColor"/></svg></div>
@@ -134,19 +134,19 @@
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9l3 3-3 3M13 15h3"/></svg></div>
             <h3>A controller that goes to firmware</h3>
-            <p>The reference machine controller is plain C that depends on three standard headers. CI builds it for a Cortex-M4F on every push, with the J1939 codec and the engine ECU's logic: 6,971 bytes of code at <code>MinSizeRel</code>, no <code>double</code>, nothing from libc but <code>memcpy</code> and <code>memset</code>. On the reference board it runs under a watchdog.</p>
+            <p>The reference machine controller is plain C that depends on three standard headers. CI builds it for a Cortex-M4F on every push, with the reference propulsion controller, the codecs and the engine ECU's logic: 8,979 bytes of code at <code>MinSizeRel</code>, no <code>double</code>, nothing from libc but <code>memset</code>. On the reference board it runs under a watchdog.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/portable">portable/</a></div>
           </article>
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
             <h3>Scenarios are data</h3>
-            <p>Start, hoist, lose the bus, delay and corrupt its frames, overspeed, a fault reported by the engine: fifteen plain CSV files, shared by the tests, the headless runner, the SIL and the board. Level 2 has seven more, and the two-engine machines nine, each machine in its own folder. Each has acceptance criteria written in bus terms. A typo in a signal name fails loudly instead of running a different test.</p>
+            <p>Start, hoist, lose the bus, delay and corrupt its frames, overspeed, a fault reported by the engine: fifteen plain CSV files, shared by the tests, the headless runner, the SIL and the board. Level 2 has seven more, the two-engine machines nine and the vessel nine, each machine in its own folder. Each has acceptance criteria written in bus terms. A typo in a signal name fails loudly instead of running a different test.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/scenarios">scenarios/</a></div>
           </article>
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
             <h3>Tests that can fail</h3>
-            <p>Closed-loop tests, sanitizers, and 92 deliberate mutations: CI breaks each safety behaviour on purpose and requires the suite to notice, and broken controllers must fail the acceptance suite. Fourteen numbered safety requirements are each traced to a test. Every pull request's traces are compared, byte for byte, with its base.</p>
+            <p>Closed-loop tests, sanitizers, and 124 deliberate mutations: CI breaks each safety behaviour on purpose and requires the suite to notice, and broken controllers must fail the acceptance suite. Twenty-five numbered safety requirements are each traced to a test. Every pull request's traces are compared, byte for byte, with its base.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/mutation_check.sh">tools/mutation_check.sh</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/compare_traces.sh">compare_traces.sh</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/safety.md">safety.md</a></div>
           </article>
           <article class="card">
@@ -160,6 +160,12 @@
             <h3>Two engines on one bus</h3>
             <p><code>twin</code> runs two D936L A6-class engines on one J1939 segment, and <code>mixed</code> one of them beside a D9508 A7-class V8, in SIL only. The engines and the reference controller claim their addresses (J1939-81): the controller follows its engine by NAME, never commands the wrong one, and goes silent if it loses its own address. A fault on one engine leaves the other running.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/bus-interface.md#address-claiming-j1939-81">address claiming</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/scenarios/twin">scenarios/twin</a></div>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M12 10c0-4 1-7 3-7s1 4-1 7M14 13c3 2 6 3 6 5s-4 0-7-2M10 13c-3 2-6 3-7 1s4-3 7-3"/></svg></div>
+            <h3>A ship's two-stroke on its propeller</h3>
+            <p><code>vessel</code> runs <code>s50me</code>, modelled on the main engine of the RO-RO ship SHUREI II, a Mitsui-MAN B&amp;W 9S50ME-C, on a fixed-pitch propeller. It starts on compressed air and reverses, under an ME-style engine control system that holds the last order and raises an alarm when the bridge goes silent. It is not controlled over J1939 but over open-crank's own <code>OC_ME_*</code> messages, and your firmware is the bridge's remote control. The reference propulsion controller passed nine of nine scenarios on the board. No ship speed: a crash stop sees no hull momentum.</p>
+            <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/scenarios/vessel">scenarios/vessel</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/sim/engine_ecs">sim/engine_ecs</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/portable/propulsion_ctrl">portable/propulsion_ctrl</a></div>
           </article>
         </div>
       </div>
@@ -315,7 +321,7 @@
           </div>
         </div>
         <div class="zones">
-          <div class="zone"><h3>portable/</h3><p>The controller, the reference engine ECU's logic and the J1939 codec. Depends on <code>stdint.h</code>, <code>stdbool.h</code>, <code>stddef.h</code> and nothing else. Goes to firmware.</p></div>
+          <div class="zone"><h3>portable/</h3><p>The machine and propulsion controllers, the reference engine ECU's logic and the codecs. Depends on <code>stdint.h</code>, <code>stdbool.h</code>, <code>stddef.h</code> and nothing else. Goes to firmware.</p></div>
           <div class="zone"><h3>sim/</h3><p>Plant physics, the engine ECU, loads, the bench, scenarios. Host only, double precision, never reads a clock.</p></div>
           <div class="zone"><h3>platforms/</h3><p>Thin glue per target: headless host, Linux SocketCAN and the STM32G4 reference board today; then FPGA; Renode in parallel.</p></div>
           <div class="zone"><h3>external/open-tick</h3><p><a href="../open-tick/">open-tick</a>, pinned as a git submodule: the clock, scenarios, traces, the pacer, the SocketCAN bridge and the Tang Nano 20K's hard driver, and the profile compiler. open-crank brings the engine.</p></div>
@@ -346,7 +352,9 @@
 <span class="c"># a 25 s hoist scenario, closed loop, in milliseconds</span>
 <span class="p">$ </span>./build/open-crank-run scenarios/hoist_step.csv --trace hoist.csv
 <span class="c"># the same, with two engines on one bus</span>
-<span class="p">$ </span>./build/open-crank-run --machine twin scenarios/twin/hoist_step.csv --trace twin.csv</pre>
+<span class="p">$ </span>./build/open-crank-run --machine twin scenarios/twin/hoist_step.csv --trace twin.csv
+<span class="c"># the two-stroke on its propeller: 80 rpm ahead, then the lever to 70 astern</span>
+<span class="p">$ </span>./build/open-crank-run --machine vessel scenarios/vessel/crash_stop.csv --trace crash_stop.csv</pre>
         </div>
       </div>
     </section>
@@ -363,6 +371,7 @@
             <li>All fifteen scenarios run on the board, faults included, with a reset before each one, and you can watch them pass.</li>
             <li>A report compares your bench with the reference one: <strong>BENCH OK</strong>, or what differs. Each scenario also leaves its trace and its verdicts, to open in <a href="https://github.com/Open-Heavy-Machinery/open-rig">open-rig</a>.</li>
             <li>Two engines: <code>tools/board/bench.sh --machine twin</code> runs the controller with address claiming against <code>twin</code>. On the reference bench (2026-12-03), every scenario of <code>twin</code> and of its two conflict machines passed every criterion (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-03-claim-board">the runs</a>).</li>
+            <li>The vessel: <code>tools/board/bench.sh --machine vessel</code> runs the reference propulsion controller against <code>vessel</code>. On the reference bench (2026-12-04), nine of nine scenarios and 42 of 42 criteria passed, with no late steps (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-04-vessel-board">the runs</a>).</li>
           </ul>
         </div>
         <div class="code">
@@ -517,9 +526,16 @@
               <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v0.5.0">v0.5.0</a></li>
             </ul>
           </li>
-          <li>
-            <div class="tl-head"><span class="tl-ver">v0.6</span><span class="tl-title">Marine 2-stroke plant</span><span class="chip">propeller load</span></div>
-            <p>A Mitsui MAN B&amp;W 9S50ME-class engine (9 cylinders, 500 mm bore), driving a propeller through its own ME-style control interface. The plant interface is extracted from what both engines really share, not guessed before.</p>
+          <li class="done">
+            <div class="tl-head"><span class="tl-ver">v0.6</span><span class="tl-title">Marine 2-stroke plant, and the plant interface</span><span class="chip now">done</span></div>
+            <p>A Mitsui-MAN B&amp;W 9S50ME-C, modelled on the RO-RO ship SHUREI II's main engine (9 cylinders, 500 × 2,000 mm, 13,470 kW at 127 rpm), driving a fixed-pitch propeller through its own ME-style control interface. The plant interface is extracted from what both engines really share, not guessed before. Level 1 only.</p>
+            <ul class="pending">
+              <li class="done"><code>vessel</code> in memory and on <code>vcan</code>, two runs of each scenario byte-identical, every earlier machine's traces unchanged</li>
+              <li class="done">a written list of what the second plant forced to change in the core; the plant interface extracted, and the four-stroke engines on it</li>
+              <li class="done">tests for reversing, the air start, the blowers, the propeller law and requirements SR-15 to SR-25, each with a mutation</li>
+              <li class="done">the reference propulsion controller passes <code>vessel</code>'s criteria on the board: 42 of 42</li>
+              <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v0.6.0">v0.6.0</a></li>
+            </ul>
           </li>
           <li>
             <div class="tl-head"><span class="tl-ver">v0.7</span><span class="tl-title">Electrical plant and power management</span><span class="chip">PMS</span></div>
