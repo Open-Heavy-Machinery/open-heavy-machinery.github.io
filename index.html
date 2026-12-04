@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Open Heavy Machinery: open-tick v0.4.0, open-crank v0.4.0 and open-rig v0.4, machines that answer back">
+  <meta property="og:image:alt" content="Open Heavy Machinery: open-tick v0.5.0, open-crank v0.5.0 and open-rig v0.4, machines that answer back">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="assets/site.css">
@@ -79,8 +79,8 @@
         <figure class="term" aria-labelledby="board-caption">
           <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>github.com/Open-Heavy-Machinery</span></div>
           <ul class="board">
-            <li><a class="name" href="open-tick/">open-tick</a><span class="ver">v0.4.0</span><span class="state">● done</span><span class="what">One clock, scenarios as data, traces, CAN / CAN FD bridges with transport faults, frame logs, an oracle that grades by frames, and a Tang Nano 20K bridge that puts a machine on your microcontroller's pins. The core every project runs on.</span></li>
-            <li><a class="name" href="open-crank/">open-crank</a><span class="ver">v0.4.0</span><span class="state">● done</span><span class="what">A heavy-duty diesel that answers back: over J1939 to your machine controller, and on the pins to your own engine ECU. Plant, hydraulic load, and the faults to test against. Runs on open-tick.</span></li>
+            <li><a class="name" href="open-tick/">open-tick</a><span class="ver">v0.5.0</span><span class="state">● done</span><span class="what">One clock, scenarios as data, traces, CAN / CAN FD bridges with transport faults, frame logs, an oracle that grades by frames, a Tang Nano 20K bridge that puts a machine on your microcontroller's pins, and machines described as YAML profiles, compiled to C. The core every project runs on.</span></li>
+            <li><a class="name" href="open-crank/">open-crank</a><span class="ver">v0.5.0</span><span class="state">● done</span><span class="what">A heavy-duty diesel that answers back: over J1939 to your machine controller, and on the pins to your own engine ECU. Plant, hydraulic load, two engines on one machine that find each other by J1939 address claiming, and the faults to test against. Runs on open-tick.</span></li>
             <li><a class="name" href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a><span class="ver">v0.4</span><span class="state">● done</span><span class="what">A static browser viewer for open-tick traces: one trace, or two on the same time axis, with the oracle's verdicts drawn over them and the bus beside them, every frame decoded with a DBC, J1939 included. Its cluster strip shows what the cab's instruments would show, read from the bus, and a play head replays the run. <a href="https://open-heavy-machinery.github.io/open-rig/">Open it in your browser</a>; nothing is uploaded.</span></li>
             <li><span class="name">open-robots</span><span class="ver">—</span><span class="state planned">○ future, after open-crank</span><span class="what">DC motors, encoders and IMUs for robot firmware, on open-tick, with no J1939.</span></li>
           </ul>
@@ -118,7 +118,7 @@
         <p class="intro">Each machine is its own project with its own physics and protocols. What they share lives in open-tick, and nothing is moved there until a second machine needs it. <strong>open-crank is the priority.</strong> open-tick grows only when open-crank needs it; sibling applications such as open-robots come later.</p>
         <div class="family">
           <article class="project">
-            <div class="top"><span class="pname">open-tick</span><span class="chip now">v0.4.0 done</span></div>
+            <div class="top"><span class="pname">open-tick</span><span class="chip now">v0.5.0 done</span></div>
             <h3>The beat a simulated machine keeps.</h3>
             <p>Simulated time that never reads a clock, and the bridges that carry a machine's signals to real silicon.</p>
             <ul>
@@ -130,12 +130,12 @@
               <li>frame logs: every frame of a run, with the step it belongs to and when it was on the bus</li>
               <li>a Tang Nano 20K bridge: a 60−2 crank and a cam on your pins, injector pulses captured, the run paced by the bridge's clock</li>
               <li>a fidelity contract: a run the bridge cannot hold is refused</li>
-              <li>next: profiles, machines described in reviewable files</li>
+              <li>profiles: machines described in reviewable YAML and compiled to C, with the provenance of every value checked</li>
             </ul>
             <div class="links"><a class="main" href="open-tick/">open-tick</a><a href="https://github.com/Open-Heavy-Machinery/open-tick">GitHub</a></div>
           </article>
           <article class="project">
-            <div class="top"><span class="pname">open-crank</span><span class="chip now">v0.4.0 done</span></div>
+            <div class="top"><span class="pname">open-crank</span><span class="chip now">v0.5.0 done</span></div>
             <h3>A heavy-duty diesel that answers back.</h3>
             <p>Connect your own firmware over J1939 and practise against an engine you could never keep at home.</p>
             <ul>
@@ -143,9 +143,10 @@
               <li>a simulated engine ECU with governor, limits and trips</li>
               <li>a reference controller that runs on an STM32G431 board over a real CAN bus</li>
               <li>your bench checked with one command: build, program and test the board, no CubeIDE</li>
-              <li>fifteen fault and operating scenarios, fourteen numbered safety requirements traced to tests</li>
+              <li>fifteen fault and operating scenarios for one engine, nine for two, fourteen numbered safety requirements traced to tests</li>
               <li>Level 2: your firmware as the engine ECU, on a 60−2 crank and a cam from open-tick's bridge, fuelled by its own injector pulses</li>
-              <li>next: two engines on one machine</li>
+              <li>two engines on one machine: J1939-81 address claiming, and a controller that follows its engine by NAME, on <code>vcan</code> and on the board</li>
+              <li>on the roadmap: a marine two-stroke, then power management</li>
             </ul>
             <div class="links"><a class="main" href="open-crank/">open-crank</a><a href="https://github.com/Open-Heavy-Machinery/open-crank">GitHub</a></div>
           </article>
@@ -251,8 +252,8 @@
         <p class="intro">Pre-alpha does not mean unchecked. These are results from the projects' own CI, and each links to where it is checked.</p>
         <div class="stats">
           <div class="stat"><div class="value">6 / 6</div><div class="label">open-crank scenarios with byte-identical traces after open-tick's extraction (<a href="https://github.com/Open-Heavy-Machinery/open-crank/pull/1">#1</a>)</div></div>
-          <div class="stat"><div class="value">32 + 27</div><div class="label">deliberate mutations, in <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/mutation_check.sh">open-crank</a> and <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/tools/mutation_check.sh">open-tick</a>, each caught by the tests</div></div>
-          <div class="stat"><div class="value">3,410 B</div><div class="label">reference controller and J1939 codec, built for a Cortex-M4F with no <code>double</code> and nothing from libc</div></div>
+          <div class="stat"><div class="value">92 + 104</div><div class="label">deliberate mutations, in <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/mutation_check.sh">open-crank</a> and <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/tools/mutation_check.sh">open-tick</a>, and 17 more in open-tick's <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/gateware/tang_nano_20k/sim/mutations.sh">gateware</a>, each caught by the tests</div></div>
+          <div class="stat"><div class="value">6,971 B</div><div class="label">open-crank's <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/check_portable.sh">firmware zone</a>, the reference controller, the engine ECU's logic and the J1939 codec, built for a Cortex-M4F at <code>MinSizeRel</code>, with no <code>double</code> and nothing from libc but <code>memcpy</code> and <code>memset</code></div></div>
           <div class="stat"><div class="value">CAN FD</div><div class="label">64-byte frames round-tripped through open-tick's SocketCAN bridge on <code>vcan</code> in CI</div></div>
         </div>
       </div>
@@ -273,7 +274,7 @@
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.3</span><span class="tl-title">Transport faults</span><span class="chip now">done</span></div><p>Lost, corrupted and delayed frames, bus-off and jitter, driven by the scenario, for every application. open-crank's fault scenarios run on them.</p></li>
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.3.1</span><span class="tl-title">Frame logs</span><span class="chip now">done</span></div><p>Every frame of a run with two times: the step, which places it on the trace's axis, and when it was on the bus, measured by a clock the file names. open-rig v0.3 shows them.</p></li>
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.4</span><span class="tl-title">Tang Nano 20K bridge</span><span class="chip now">done</span></div><p>A 60−2 crank and a cam, six injector captures and analog outputs on the pins, the bridge's oscillator as the clock, a budget of every run, and the first fidelity contract. open-crank's Level 2 runs on it.</p></li>
-              <li><div class="tl-head"><span class="tl-ver">v0.5</span><span class="tl-title">Profiles</span></div><p>Machines described in reviewable YAML, compiled to C. Parameters and wiring, never equations. Pulled by open-crank v0.5.</p></li>
+              <li class="done"><div class="tl-head"><span class="tl-ver">v0.5</span><span class="tl-title">Profiles</span><span class="chip now">done</span></div><p>Machines described in reviewable YAML, compiled to C, with the provenance of every value checked. Parameters and wiring, never equations. open-crank v0.5's machines are profiles.</p></li>
               <li><div class="tl-head"><span class="tl-ver">Track R</span><span class="tl-title">Renode virtual-time driver</span></div><p>Firmware in the loop in CI, without a board, in parallel. Pulled by open-crank's Track R.</p></li>
               <li><div class="tl-head"><span class="tl-title">When a sibling starts</span></div><p>open-robots in SIL, a Raspberry Pi Pico bridge and register-mapped slaves. They get a version number when open-robots starts; until then nothing is built.</p></li>
             </ol>
@@ -290,7 +291,8 @@
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.3.2</span><span class="tl-title">Frame logs and the bus dictionary</span><span class="chip now">done</span></div><p>Every run writes its CAN frames with two times, and the bus contract is a DBC that CI checks against the encoders.</p></li>
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.3.3</span><span class="tl-title">The controller's DM1 and the Level 2 harness</span><span class="chip now">done</span></div><p>The reference controller reports its own faults as DM1, and the wiring to the Tang Nano 20K is checked wire by wire on the board.</p></li>
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.4</span><span class="tl-title">Level 2: your firmware as the engine ECU</span><span class="chip now">done</span></div><p>Crank and cam signals from open-tick's Tang Nano 20K bridge; fuel from your injector pulses. A reference engine ECU on an STM32G431 synchronises and holds speed against the plant in a closed loop.</p></li>
-              <li><div class="tl-head"><span class="tl-ver">v0.5–v0.7</span><span class="tl-title">Two engines, a marine two-stroke, power management</span></div><p>Address claiming, a propeller load and a generator-set bus with a blackout scenario.</p></li>
+              <li class="done"><div class="tl-head"><span class="tl-ver">v0.5</span><span class="tl-title">Two engines on one machine</span><span class="chip now">done</span></div><p>Two engines on one J1939 bus, found by address claiming. The reference controller follows its engine by NAME, on <code>vcan</code> and on the board, and a fault on one engine leaves the other running.</p></li>
+              <li><div class="tl-head"><span class="tl-ver">v0.6–v0.7</span><span class="tl-title">A marine two-stroke, power management</span></div><p>A propeller load and the plant interface extracted from what both engines share; then a generator-set bus with a blackout scenario.</p></li>
             </ol>
           </div>
         </div>

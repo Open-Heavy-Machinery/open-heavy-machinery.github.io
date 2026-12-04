@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark">
   <title>open-tick · the beat a simulated machine keeps · Open Heavy Machinery</title>
-  <meta name="description" content="open-tick is the machine-independent core of Open Heavy Machinery: one clock, scenarios as data, traces, CAN / CAN FD bridges and an acceptance oracle in C11, so real firmware can be tested against any simulated machine. Pin-level bridges on a Raspberry Pi Pico and a Tang Nano 20K are planned.">
+  <meta name="description" content="open-tick is the machine-independent core of Open Heavy Machinery: one clock, scenarios as data, traces, CAN / CAN FD bridges and an acceptance oracle in C11, so real firmware can be tested against any simulated machine, a Tang Nano 20K bridge that puts a machine on your pins, and machines described as YAML profiles compiled to C.">
   <meta name="theme-color" content="#0d1117">
   <link rel="canonical" href="https://open-heavy-machinery.github.io/open-tick/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f0883e' stroke-width='3'/%3E%3Ccircle cx='16' cy='9.5' r='3' fill='%23f0883e'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23f0883e'/%3E%3C/svg%3E">
@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/open-tick/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="open-tick v0.4.0: the budget of a hard run on the Tang Nano 20K bridge, declared and measured">
+  <meta property="og:image:alt" content="open-tick v0.5.0: the budget of a hard run on the Tang Nano 20K bridge, declared and measured, from open-crank v0.4.0's runs on the board">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="../assets/site.css">
@@ -60,7 +60,7 @@
     <div class="hero" id="top">
       <div class="wrap">
         <div>
-          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-tick · v0.4.0<span class="long"> · the Tang Nano 20K bridge</span></div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-tick · v0.5.0<span class="long"> · profiles</span></div>
           <h1>The beat a simulated machine <em>keeps.</em></h1>
           <p class="lede">
             <strong>open-tick</strong> is the part of a simulated machine that does not depend on the machine: one clock that never reads the wall, scenarios as data, traces, and the bridges that carry signals to your microcontroller. Applications bring the physics; <a href="../open-crank/">open-crank</a>, a heavy-duty diesel, already runs on it.
@@ -113,9 +113,9 @@ identical       speed_command_loss
 
     <section id="today" aria-labelledby="today-h">
       <div class="wrap">
-        <div class="kicker">// what runs today · v0.4.0</div>
+        <div class="kicker">// what runs today · v0.5.0</div>
         <h2 id="today-h">The runtime of a machine, without the machine.</h2>
-        <p class="intro">Version 0.1 is the extraction: the parts of open-crank that did not depend on a diesel engine, as a library with its own tests. Version 0.2 adds the oracle, moved from open-crank's acceptance suite, 0.2.1 its verdict files, 0.3 transport faults, 0.3.1 frame logs, and 0.4 the first bridge on the pins, a Tang Nano 20K, with its fidelity contract. Every claim below points at the code that backs it.</p>
+        <p class="intro">Version 0.1 is the extraction: the parts of open-crank that did not depend on a diesel engine, as a library with its own tests. Version 0.2 adds the oracle, moved from open-crank's acceptance suite, 0.2.1 its verdict files, 0.3 transport faults, 0.3.1 frame logs, 0.4 the first bridge on the pins, a Tang Nano 20K, with its fidelity contract, and 0.5 profiles, machines described in reviewable files. Every claim below points at the code that backs it.</p>
         <div class="grid">
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></div>
@@ -150,7 +150,7 @@ identical       speed_command_loss
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
             <h3>Tests that can fail</h3>
-            <p>Sanitizers, gcc and clang, 90 deliberate mutations in the C and 17 in the gateware: CI breaks each behaviour applications rely on and requires the tests to notice. The bitstream is built twice and compared.</p>
+            <p>Sanitizers, gcc and clang, 104 deliberate mutations in the C and the profile compiler, and 17 in the gateware: CI breaks each behaviour applications rely on and requires the tests to notice. The bitstream is built twice and compared.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/tools/mutation_check.sh">tools/mutation_check.sh</a></div>
           </article>
           <article class="card">
@@ -158,6 +158,12 @@ identical       speed_command_loss
             <h3>A machine on your pins</h3>
             <p>A Sipeed Tang Nano 20K, an FPGA board of about 25 USD, runs open-tick's gateware: a 60−2 crank wheel and a cam generated from the plant's angle, six captures that time the pulses your firmware sends back to 37 ns, and four analog outputs, not yet measured on a board.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-tick/tree/main/gateware/tang_nano_20k">gateware/tang_nano_20k</a> · <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/docs/bridge-protocol.md">bridge protocol</a></div>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></div>
+            <h3>Machines described as profiles</h3>
+            <p>A machine's parameters, wiring and fidelity requirements are a YAML profile, never its equations, compiled at build time to C, to its fidelity file and to the tables of its parameter document. Every value names its provenance, and the strict loader refuses one that does not, naming the file, the line and the key.</p>
+            <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/tools/profile/otk_profile.py">otk_profile.py</a> · <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/docs/profile-format.md">profile format</a></div>
           </article>
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5h4"/><path d="M3 3l3 3"/></svg></div>
@@ -303,7 +309,7 @@ capture0,from_dut,capture,<span class="v">25</span>,37,,
         <div>
           <div class="kicker">// run it</div>
           <h2 id="start-h">From clone to a flywheel in a minute.</h2>
-          <p>Any host with a C11 compiler and CMake builds the core; the drivers and the SocketCAN bridge need Linux.</p>
+          <p>Any host with a C11 compiler and CMake builds the core; the drivers and the SocketCAN bridge need Linux. The tests and the example also need the profile compiler's Python, which <code>tools/profile/install.sh</code> builds in <code>~/.cache</code> from <code>python3</code> 3.10 to 3.14, without sudo.</p>
           <ul class="checklist">
             <li>Run the tests, including the determinism check.</li>
             <li>Run the flywheel free, or paced by the wall clock.</li>
@@ -315,6 +321,7 @@ capture0,from_dut,capture,<span class="v">25</span>,37,,
           <div class="code-bar"><span>shell</span><button class="copy" type="button" data-copy="quickstart">copy</button></div>
 <pre id="quickstart"><span class="p">$ </span>git clone https://github.com/Open-Heavy-Machinery/open-tick.git
 <span class="p">$ </span>cd open-tick
+<span class="p">$ </span>tools/profile/install.sh
 <span class="p">$ </span>cmake -S . -B build &amp;&amp; cmake --build build
 <span class="p">$ </span>ctest --test-dir build --output-on-failure
 <span class="c"># the same run, free or in wall-clock time</span>
@@ -415,9 +422,14 @@ capture0,from_dut,capture,<span class="v">25</span>,37,,
               <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-tick/releases/tag/v0.4.0">v0.4.0</a></li>
             </ul>
           </li>
-          <li>
-            <div class="tl-head"><span class="tl-ver">v0.5</span><span class="tl-title">Profiles</span><span class="chip">YAML → C</span></div>
-            <p>Machines described in reviewable files, compiled to C: parameters, wiring and provenance, never equations. Pulled by open-crank v0.5. Exit: open-crank's two-engine machine and its engine as profiles, with identical traces.</p>
+          <li class="done">
+            <div class="tl-head"><span class="tl-ver">v0.5</span><span class="tl-title">Profiles</span><span class="chip now">done</span></div>
+            <p>Machines described in reviewable files, compiled to C: parameters, wiring and provenance, never equations. Pulled by open-crank v0.5, whose two engines on one machine needed a machine described by parameters and wiring instead of a hand-built bench.</p>
+            <ul class="pending">
+              <li class="done">a profile with a missing provenance fails the build, and so does each of the strict loader's cases</li>
+              <li class="done">open-crank's single-engine machine and its engine as profiles, with every trace byte-identical to the hand-written version; its two-engine machines exist only as profiles, and two runs of each are identical (<a href="https://github.com/Open-Heavy-Machinery/open-crank/pull/57">open-crank#57</a>, <a href="https://github.com/Open-Heavy-Machinery/open-crank/pull/59">#59</a>, <a href="https://github.com/Open-Heavy-Machinery/open-crank/pull/60">#60</a>)</li>
+              <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-tick/releases/tag/v0.5.0">v0.5.0</a></li>
+            </ul>
           </li>
         </ol>
         <div class="side-track">
