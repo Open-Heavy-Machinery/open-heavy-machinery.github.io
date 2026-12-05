@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/open-crank/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="open-crank v0.7.0: engine speed through a hydraulic load step with the reference engine ECU on a real board (a v0.4.0 run), and where its injections landed">
+  <meta property="og:image:alt" content="open-crank v0.8.0: engine speed through a hydraulic load step with the reference engine ECU on a real board (a v0.4.0 run), and where its injections landed">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="../assets/site.css">
@@ -60,7 +60,7 @@
     <div class="hero" id="top">
       <div class="wrap">
         <div>
-          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crank · v0.7.0<span class="long"> · a ship's power plant</span></div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crank · v0.8.0<span class="long"> · Level 1 governs Level 2</span></div>
           <h1>A heavy-duty diesel that <em>answers back.</em></h1>
           <p class="lede">
             Connect your own firmware over <strong>J1939</strong> and practise against an engine you could never keep at home. <strong>open-crank</strong> simulates the engine, its ECU and its hydraulic load: develop, test and break your controller on a laptop, in CI and on a cheap STM32G431 board today. Or be the engine's own ECU: since v0.4 your firmware can read the crank and cam and fire the injectors. Since v0.5 a machine can have two engines, which find each other by J1939 address claiming, and since v0.6 there is a ship's two-stroke on its propeller, for the bridge's remote control. No engine required.
@@ -109,9 +109,9 @@
 
     <section id="today" aria-labelledby="today-h">
       <div class="wrap">
-        <div class="kicker">// what runs today · v0.7.0</div>
+        <div class="kicker">// what runs today · v0.8.0</div>
         <h2 id="today-h">A complete control loop, on the bus, in CI.</h2>
-        <p class="intro">A Level 1 machine: a controller asks a simulated engine for speed over J1939 while a hydraulic hoist loads it, and tests prove what happens, also when the bus, the engine or the controller itself fails. Since version 0.1 the controller runs on a real board (0.2), an acceptance suite grades any controller by its frames (0.2.1), the board is tested with one command (0.2.2), faults are injected and their reactions traced to safety requirements (0.3.1), every run writes its frames (0.3.2), and the controller reports its own faults (0.3.3). Since 0.4 there is a second way to use it: <a href="#level2">Level 2</a>, your firmware as the engine ECU. Since 0.5 the machines are profiles, and a machine can run two engines on one bus. Since 0.6 a second kind of engine, a marine two-stroke, runs on the same bench through one plant interface. Every claim below points at the code that backs it.</p>
+        <p class="intro">A Level 1 machine: a controller asks a simulated engine for speed over J1939 while a hydraulic hoist loads it, and tests prove what happens, also when the bus, the engine or the controller itself fails. Since version 0.1 the controller runs on a real board (0.2), an acceptance suite grades any controller by its frames (0.2.1), the board is tested with one command (0.2.2), faults are injected and their reactions traced to safety requirements (0.3.1), every run writes its frames (0.3.2), and the controller reports its own faults (0.3.3). Since 0.4 there is a second way to use it: <a href="#level2">Level 2</a>, your firmware as the engine ECU. Since 0.5 the machines are profiles, and a machine can run two engines on one bus. Since 0.6 a second kind of engine, a marine two-stroke, runs on the same bench through one plant interface. Since 0.7 a ship's electrical plant, with a power management system as the device under test. Since 0.8 a machine controller governs an engine ECU, both devices under test in one loop. Every claim below points at the code that backs it.</p>
         <div class="grid">
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 12V5"/><circle cx="12" cy="5" r="1.5" fill="currentColor"/></svg></div>
@@ -134,7 +134,7 @@
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9l3 3-3 3M13 15h3"/></svg></div>
             <h3>A controller that goes to firmware</h3>
-            <p>The reference machine controller is plain C that depends on three standard headers. CI builds it for a Cortex-M4F on every push, with the reference propulsion controller, the power management system, the codecs and the engine ECU's logic: 13,693 bytes of code at <code>MinSizeRel</code>, no <code>double</code>, nothing from libc but <code>memset</code>. On the reference board it runs under a watchdog.</p>
+            <p>The reference machine controller is plain C that depends on three standard headers. CI builds it for a Cortex-M4F on every push, with the reference propulsion controller, the power management system, the codecs and the engine ECU's logic: 14,165 bytes of code at <code>MinSizeRel</code>, no <code>double</code>, nothing from libc but <code>memset</code>. On the reference board it runs under a watchdog.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/portable">portable/</a></div>
           </article>
           <article class="card">
@@ -146,7 +146,7 @@
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
             <h3>Tests that can fail</h3>
-            <p>Closed-loop tests, sanitizers, and 185 deliberate mutations: CI breaks each safety behaviour on purpose and requires the suite to notice, and broken controllers must fail the acceptance suite. Twenty-five numbered safety requirements are each traced to a test. Every pull request's traces are compared, byte for byte, with its base.</p>
+            <p>Closed-loop tests, sanitizers, and 194 deliberate mutations: CI breaks each safety behaviour on purpose and requires the suite to notice, and broken controllers must fail the acceptance suite. Thirty-seven numbered safety requirements are each traced to a test. Every pull request's traces are compared, byte for byte, with its base.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/mutation_check.sh">tools/mutation_check.sh</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/compare_traces.sh">compare_traces.sh</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/safety.md">safety.md</a></div>
           </article>
           <article class="card">
@@ -400,10 +400,10 @@
           <h2 id="level2-h">Or be the engine's own ECU.</h2>
           <p>At Level 2 your firmware is the controller inside the engine. It reads the crankshaft's 60−2 tooth wheel and the camshaft's pulse, works out where each piston is, and fires each injector at the right angle for the right time; the machine's controller asks it for a speed over J1939 (TSC1) and it reports back (EEC1). open-crank simulates the engine around it: every injection is captured, placed at the crank angle where it began, and burnt in its cylinder if it landed in that cylinder's window. Fire at the wrong angle or on the wrong cylinder and the engine does not run.</p>
           <ul class="checklist">
-            <li><strong>In memory, no hardware:</strong> the reference ECU's logic against the plant, through a model of the bridge, in a second. Seven scenarios, each with its criteria: start to idle, hold 750, 1500 and 2100 rpm, a 570 Nm load step, a lost crank tooth, an overspeed.</li>
+            <li><strong>In memory, no hardware:</strong> the reference ECU's logic against the plant, through a model of the bridge, in a second. Eleven scenarios, each with its criteria: start to idle, hold 750, 1500 and 2100 rpm, a 570 Nm load step, a lost crank tooth, an overspeed, and four hoist lever steps graded with the machine controller's criteria too.</li>
             <li><strong>On the pins:</strong> the Level 1 bench above, plus a Sipeed Tang Nano 20K running <a href="../open-tick/">open-tick</a>'s bridge, wired to the NUCLEO-G431KB as in <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/platforms/stm32g4/WIRING-L2.md">WIRING-L2.md</a>: crank, cam, six injectors and ground, nine jumper wires with a series resistor each.</li>
             <li>Three scripts check the bench in order: every wire on its own; the reference ECU at 200, 750, 1500 and 2400 rpm, where every injection must start within 0.5° of 10° before its TDC; then every scenario in a closed loop, the plant on the PC one step per millisecond, the ECU on the board.</li>
-            <li>To put your own ECU there, flash your firmware instead of <code>oc-stm32g4-ecu</code>, with the same pins and the same CAN bus, and run <code>hilrun.py --no-flash</code>.</li>
+            <li>To put your own ECU there, flash your firmware instead of <code>oc-stm32g4-ecu</code>, with the same pins and the same CAN bus, and run <code>hilrun.py --no-flash</code>. To put your own machine controller on the bus as well, run it on <code>can0</code> instead of <code>hilrun.py --mc</code>'s reference one (v0.8).</li>
           </ul>
           <p>On the reference bench (2026-11-28), every scenario the board can play passed every criterion, 29 of 29, and the start of injection landed within 0.0264° at p99 and 0.0301° at most, against a budget of 0.1° and 0.5° (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-11-28-hil">the runs</a>). Known limits: no analog sensors yet; the plant applies an injection about 30 ms after it happened, so mean-speed control is faithful and per-cylinder dynamics are not; the lost tooth runs in memory only (<a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v0.4.0">all of them</a>).</p>
         </div>
@@ -557,9 +557,20 @@
               <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v0.7.0">v0.7.0</a></li>
             </ul>
           </li>
+          <li class="done">
+            <div class="tl-head"><span class="tl-ver">v0.8</span><span class="tl-title">Level 1 governs Level 2</span><span class="chip now">done</span></div>
+            <p>Both devices under test in one loop: a machine controller sends TSC1 and the pump command to the engine ECU, which runs the engine from the crank and cam signals of open-tick's bridge. The controller runs on the host as its own process on the bus. The reference controller gains anti-stall: when the engine's speed falls short of its request, it limits the pump command, which also ramps, and it raises its speed request while the lever asks for flow.</p>
+            <ul class="pending">
+              <li class="done">four hoist lever steps pass both sets of criteria in memory and on <code>vcan</code>: no stall, the engine at or above 747, 887 and 1414 rpm where <code>v0.7.0</code>'s controller let it fall below 400 rpm</li>
+              <li class="done">tests for the anti-stall, the power cap, the ramp and requirements SR-36 and SR-37, each with a mutation</li>
+              <li class="done">on the board, with the controller as its own process on <code>can0</code>: 74 of 74 criteria, and its TSC1 every 10.00 ms at p50 and 10.20 ms at p99</li>
+              <li class="done">the engine ECUs' torque reporting written down as a limit</li>
+              <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v0.8.0">v0.8.0</a></li>
+            </ul>
+          </li>
           <li>
-            <div class="tl-head"><span class="tl-ver">v0.8</span><span class="tl-title">Level 1 governs Level 2</span></div>
-            <p>Both devices under test in one loop: your machine controller sends TSC1 and the pump command to your engine-ECU firmware, which runs the engine from the crank and cam signals of open-tick's bridge. The controller runs on the host as its own process on the bus. The reference controller gains anti-stall on engine speed: a hoist lever step at low speed today stalls the engine, so the pump command is limited when the speed falls short of the request.</p>
+            <div class="tl-head"><span class="tl-ver">v0.9</span><span class="tl-title">The crane's kinematics</span></div>
+            <p>The machine moves: a kinematic model of the crane (boom, slew, hook) as a load behind the load port, drawn by <a href="https://github.com/Open-Heavy-Machinery/open-rig">open-rig</a> beside the cluster and the engine-angle view.</p>
           </li>
         </ol>
         <div class="side-track">
