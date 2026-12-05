@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/open-crank/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="open-crank v0.6.0: engine speed through a hydraulic load step with the reference engine ECU on a real board (a v0.4.0 run), and where its injections landed">
+  <meta property="og:image:alt" content="open-crank v0.7.0: engine speed through a hydraulic load step with the reference engine ECU on a real board (a v0.4.0 run), and where its injections landed">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="../assets/site.css">
@@ -60,7 +60,7 @@
     <div class="hero" id="top">
       <div class="wrap">
         <div>
-          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crank · v0.6.0<span class="long"> · a marine two-stroke</span></div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crank · v0.7.0<span class="long"> · a ship's power plant</span></div>
           <h1>A heavy-duty diesel that <em>answers back.</em></h1>
           <p class="lede">
             Connect your own firmware over <strong>J1939</strong> and practise against an engine you could never keep at home. <strong>open-crank</strong> simulates the engine, its ECU and its hydraulic load: develop, test and break your controller on a laptop, in CI and on a cheap STM32G431 board today. Or be the engine's own ECU: since v0.4 your firmware can read the crank and cam and fire the injectors. Since v0.5 a machine can have two engines, which find each other by J1939 address claiming, and since v0.6 there is a ship's two-stroke on its propeller, for the bridge's remote control. No engine required.
@@ -109,7 +109,7 @@
 
     <section id="today" aria-labelledby="today-h">
       <div class="wrap">
-        <div class="kicker">// what runs today · v0.6.0</div>
+        <div class="kicker">// what runs today · v0.7.0</div>
         <h2 id="today-h">A complete control loop, on the bus, in CI.</h2>
         <p class="intro">A Level 1 machine: a controller asks a simulated engine for speed over J1939 while a hydraulic hoist loads it, and tests prove what happens, also when the bus, the engine or the controller itself fails. Since version 0.1 the controller runs on a real board (0.2), an acceptance suite grades any controller by its frames (0.2.1), the board is tested with one command (0.2.2), faults are injected and their reactions traced to safety requirements (0.3.1), every run writes its frames (0.3.2), and the controller reports its own faults (0.3.3). Since 0.4 there is a second way to use it: <a href="#level2">Level 2</a>, your firmware as the engine ECU. Since 0.5 the machines are profiles, and a machine can run two engines on one bus. Since 0.6 a second kind of engine, a marine two-stroke, runs on the same bench through one plant interface. Every claim below points at the code that backs it.</p>
         <div class="grid">
@@ -134,7 +134,7 @@
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9l3 3-3 3M13 15h3"/></svg></div>
             <h3>A controller that goes to firmware</h3>
-            <p>The reference machine controller is plain C that depends on three standard headers. CI builds it for a Cortex-M4F on every push, with the reference propulsion controller, the codecs and the engine ECU's logic: 8,979 bytes of code at <code>MinSizeRel</code>, no <code>double</code>, nothing from libc but <code>memset</code>. On the reference board it runs under a watchdog.</p>
+            <p>The reference machine controller is plain C that depends on three standard headers. CI builds it for a Cortex-M4F on every push, with the reference propulsion controller, the power management system, the codecs and the engine ECU's logic: 13,693 bytes of code at <code>MinSizeRel</code>, no <code>double</code>, nothing from libc but <code>memset</code>. On the reference board it runs under a watchdog.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/portable">portable/</a></div>
           </article>
           <article class="card">
@@ -146,7 +146,7 @@
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
             <h3>Tests that can fail</h3>
-            <p>Closed-loop tests, sanitizers, and 124 deliberate mutations: CI breaks each safety behaviour on purpose and requires the suite to notice, and broken controllers must fail the acceptance suite. Twenty-five numbered safety requirements are each traced to a test. Every pull request's traces are compared, byte for byte, with its base.</p>
+            <p>Closed-loop tests, sanitizers, and 185 deliberate mutations: CI breaks each safety behaviour on purpose and requires the suite to notice, and broken controllers must fail the acceptance suite. Twenty-five numbered safety requirements are each traced to a test. Every pull request's traces are compared, byte for byte, with its base.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/mutation_check.sh">tools/mutation_check.sh</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/compare_traces.sh">compare_traces.sh</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/safety.md">safety.md</a></div>
           </article>
           <article class="card">
@@ -166,6 +166,12 @@
             <h3>A ship's two-stroke on its propeller</h3>
             <p><code>vessel</code> runs <code>s50me</code>, modelled on the main engine of the RO-RO ship SHUREI II, a Mitsui-MAN B&amp;W 9S50ME-C, on a fixed-pitch propeller. It starts on compressed air and reverses, under an ME-style engine control system that holds the last order and raises an alarm when the bridge goes silent. It is not controlled over J1939 but over open-crank's own <code>OC_ME_*</code> messages, and your firmware is the bridge's remote control. The reference propulsion controller passed nine of nine scenarios on the board. No ship speed: a crash stop sees no hull momentum.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/scenarios/vessel">scenarios/vessel</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/sim/engine_ecs">sim/engine_ecs</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/portable/propulsion_ctrl">portable/propulsion_ctrl</a></div>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+            <h3>A ship's electrical plant</h3>
+            <p><code>power</code> puts four generator sets, after the SHUREI II's four 1,155 kVA generators, on one main switchboard. The bus is mean-value: the governors share the load by droop, each breaker has a synchronism check, and reverse power and overload trip. Your firmware is the power management system. It commands the sets with TSC1 and the switchboard with open-crank's own <code>OC_EP_*</code> messages. The reference PMS recovers from a blackout, synchronises, shares the load and starts a standby set. It passed seven of seven scenarios on the board, with the bus load measured at 36.9 %. Active power only: the voltage regulators are taken as ideal.</p>
+            <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/scenarios/power">scenarios/power</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/sim/elec">sim/elec</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/portable/pms_ctrl">portable/pms_ctrl</a></div>
           </article>
         </div>
       </div>
@@ -321,7 +327,7 @@
           </div>
         </div>
         <div class="zones">
-          <div class="zone"><h3>portable/</h3><p>The machine and propulsion controllers, the reference engine ECU's logic and the codecs. Depends on <code>stdint.h</code>, <code>stdbool.h</code>, <code>stddef.h</code> and nothing else. Goes to firmware.</p></div>
+          <div class="zone"><h3>portable/</h3><p>The machine and propulsion controllers, the power management system, the reference engine ECU's logic and the codecs. Depends on <code>stdint.h</code>, <code>stdbool.h</code>, <code>stddef.h</code> and nothing else. Goes to firmware.</p></div>
           <div class="zone"><h3>sim/</h3><p>Plant physics, the engine ECU, loads, the bench, scenarios. Host only, double precision, never reads a clock.</p></div>
           <div class="zone"><h3>platforms/</h3><p>Thin glue per target: headless host, Linux SocketCAN and the STM32G4 reference board today; then FPGA; Renode in parallel.</p></div>
           <div class="zone"><h3>external/open-tick</h3><p><a href="../open-tick/">open-tick</a>, pinned as a git submodule: the clock, scenarios, traces, the pacer, the SocketCAN bridge and the Tang Nano 20K's hard driver, and the profile compiler. open-crank brings the engine.</p></div>
@@ -372,6 +378,7 @@
             <li>A report compares your bench with the reference one: <strong>BENCH OK</strong>, or what differs. Each scenario also leaves its trace and its verdicts, to open in <a href="https://github.com/Open-Heavy-Machinery/open-rig">open-rig</a>.</li>
             <li>Two engines: <code>tools/board/bench.sh --machine twin</code> runs the controller with address claiming against <code>twin</code>. On the reference bench (2026-12-03), every scenario of <code>twin</code> and of its two conflict machines passed every criterion (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-03-claim-board">the runs</a>).</li>
             <li>The vessel: <code>tools/board/bench.sh --machine vessel</code> runs the reference propulsion controller against <code>vessel</code>. On the reference bench (2026-12-04), nine of nine scenarios and 42 of 42 criteria passed, with no late steps (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-04-vessel-board">the runs</a>).</li>
+            <li>The power plant: <code>tools/board/bench.sh --machine power</code> runs the reference power management system against <code>power</code> and measures the bus load. On the reference bench (2026-12-05), seven of seven scenarios and 62 of 62 criteria passed, with no late steps, at 36.9 % of 250 kbit/s (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-05-power-board">the runs</a>).</li>
           </ul>
         </div>
         <div class="code">
@@ -537,9 +544,22 @@
               <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v0.6.0">v0.6.0</a></li>
             </ul>
           </li>
+          <li class="done">
+            <div class="tl-head"><span class="tl-ver">v0.7</span><span class="tl-title">Electrical plant and power management</span><span class="chip now">done</span></div>
+            <p>The SHUREI II's four generator sets on one switchboard, a mean-value bus with droop sharing, a synchronism check and reverse-power and overload protection, behind a load port that the pump and the propeller now share. A power management system is the device under test. Level 1 only.</p>
+            <ul class="pending">
+              <li class="done"><code>power</code> in memory and on <code>vcan</code>, two runs of each scenario byte-identical, every earlier machine's traces unchanged</li>
+              <li class="done">a written list of what the electrical plant forced to change in the core</li>
+              <li class="done">tests for the synchronising coupling and its stability, droop sharing, the synchronism check, the breakers, the protections, the fallback speed and requirements SR-26 to SR-35, each with a mutation</li>
+              <li class="done">the blackout-and-recovery scenario passes, in memory and on <code>vcan</code></li>
+              <li class="done">the reference PMS passes <code>power</code>'s criteria on the board, 62 of 62, with the bus load measured: 36.9 %</li>
+              <li class="done">the load port written down, with what an external physics engine would need from it</li>
+              <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v0.7.0">v0.7.0</a></li>
+            </ul>
+          </li>
           <li>
-            <div class="tl-head"><span class="tl-ver">v0.7</span><span class="tl-title">Electrical plant and power management</span><span class="chip">PMS</span></div>
-            <p>Generator sets on the multi-engine bench, an electrical bus, load sharing and breakers, and a blackout-and-recovery scenario for power-management development.</p>
+            <div class="tl-head"><span class="tl-ver">v0.8</span><span class="tl-title">Level 1 governs Level 2</span></div>
+            <p>Both devices under test in one loop: your machine controller sends TSC1 to your engine-ECU firmware, which runs the engine from the crank and cam signals of open-tick's bridge.</p>
           </li>
         </ol>
         <div class="side-track">
