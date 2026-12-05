@@ -570,7 +570,7 @@
           </li>
           <li>
             <div class="tl-head"><span class="tl-ver">v0.9</span><span class="tl-title">The crane's kinematics</span></div>
-            <p>The machine moves: a kinematic model of the crane (boom, slew, hook) as a load behind the load port, drawn by <a href="https://github.com/Open-Heavy-Machinery/open-rig">open-rig</a> beside the cluster and the engine-angle view.</p>
+            <p>The machine moves. A new machine, <code>crane</code>, has two engines: the chassis engine idles, and the superstructure engine turns one load-sensing pump that feeds hoisting, slewing, luffing and telescoping, behind the load port. The reference controller shares the pump's flow between the movements, raises the engine speed with the flow asked for, keeps v0.8's anti-stall and limits the load moment (a warning at 90 %, a stop at 100 %). The reference engine ECU claims its address. <a href="https://github.com/Open-Heavy-Machinery/open-rig">open-rig</a> draws the crane as a chain of joints from the trace. In memory, on <code>vcan</code> and on the board; no manufacturer meshes or load charts.</p>
           </li>
         </ol>
         <div class="side-track">
