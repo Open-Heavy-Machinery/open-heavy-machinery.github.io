@@ -559,7 +559,7 @@
           </li>
           <li>
             <div class="tl-head"><span class="tl-ver">v0.8</span><span class="tl-title">Level 1 governs Level 2</span></div>
-            <p>Both devices under test in one loop: your machine controller sends TSC1 to your engine-ECU firmware, which runs the engine from the crank and cam signals of open-tick's bridge.</p>
+            <p>Both devices under test in one loop: your machine controller sends TSC1 and the pump command to your engine-ECU firmware, which runs the engine from the crank and cam signals of open-tick's bridge. The controller runs on the host as its own process on the bus. The reference controller gains anti-stall on engine speed: a hoist lever step at low speed today stalls the engine, so the pump command is limited when the speed falls short of the request.</p>
           </li>
         </ol>
         <div class="side-track">
