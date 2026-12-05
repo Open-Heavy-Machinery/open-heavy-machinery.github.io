@@ -149,7 +149,7 @@
               <li>a marine two-stroke on a fixed-pitch propeller: it starts on air and reverses under its own engine control system, and your firmware is the bridge's remote control, on <code>vcan</code> and on the board</li>
               <li>a ship's electrical plant: four generator sets on one switchboard, and your firmware is the power management system, on <code>vcan</code> and on the board</li>
               <li>Level 1 governs Level 2: your machine controller and your engine ECU in one loop, each graded by its own criteria, on the board</li>
-              <li>on the roadmap: the crane's kinematics</li>
+              <li>on the roadmap: the crane's kinematics: a two-engine crane, four movements on one pump, flow sharing and a load moment limiter</li>
             </ul>
             <div class="links"><a class="main" href="open-crank/">open-crank</a><a href="https://github.com/Open-Heavy-Machinery/open-crank">GitHub</a></div>
           </article>
@@ -298,7 +298,7 @@
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.6</span><span class="tl-title">A marine two-stroke, and the plant interface</span><span class="chip now">done</span></div><p>A Mitsui-MAN B&amp;W 9S50ME-C, modelled on a RO-RO ship's main engine, on a fixed-pitch propeller, under an ME-style engine control system. The reference propulsion controller passes on <code>vcan</code> and on the board, and the plant interface was extracted from what both engines share, with every earlier trace byte-identical.</p></li>
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.7</span><span class="tl-title">Electrical plant and power management</span><span class="chip now">done</span></div><p>Four generator sets of a RO-RO ship on one switchboard: droop sharing, a synchronism check, reverse-power and overload protection, behind a load port that the pump and the propeller share. The reference power management system recovers from a blackout, synchronises and shares the load, on <code>vcan</code> and on the board.</p></li>
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.8</span><span class="tl-title">Level 1 governs Level 2</span><span class="chip now">done</span></div><p>Both devices under test in one loop: a machine controller sends TSC1 and the pump command to the engine ECU on the board, which runs the engine from the crank and cam signals of open-tick's bridge. The reference controller gains anti-stall: on a hoist lever step at low speed the engine no longer stalls. It passes on the board as its own process on the bus.</p></li>
-              <li><div class="tl-head"><span class="tl-ver">v0.9</span><span class="tl-title">The crane's kinematics</span></div><p>The machine moves: a kinematic model of the crane (boom, slew, hook) as a load behind the load port, drawn by open-rig beside the cluster.</p></li>
+              <li><div class="tl-head"><span class="tl-ver">v0.9</span><span class="tl-title">The crane's kinematics</span></div><p>The machine moves: a new two-engine crane whose superstructure engine turns one load-sensing pump for hoisting, slewing, luffing and telescoping, behind the load port. The reference controller shares the pump's flow, raises the engine speed with it, keeps the anti-stall and limits the load moment; open-rig draws the crane as a chain of joints. In memory, on <code>vcan</code> and on the board.</p></li>
             </ol>
           </div>
         </div>
