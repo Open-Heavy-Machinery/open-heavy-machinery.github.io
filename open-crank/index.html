@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/open-crank/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="open-crank v0.9.0: engine speed through a hydraulic load step with the reference engine ECU on a real board (a v0.4.0 run), and where its injections landed">
+  <meta property="og:image:alt" content="open-crank v1.0.0: engine speed through a hydraulic load step with the reference engine ECU on a real board (a v0.4.0 run), and where its injections landed">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="../assets/site.css">
@@ -60,7 +60,7 @@
     <div class="hero" id="top">
       <div class="wrap">
         <div>
-          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crank · v0.9.0<span class="long"> · the crane's kinematics</span></div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crank · v1.0.0<span class="long"> · the embedded control API</span></div>
           <h1>A heavy-duty diesel that <em>answers back.</em></h1>
           <p class="lede">
             Connect your own firmware over <strong>J1939</strong> and practise against an engine you could never keep at home. <strong>open-crank</strong> simulates the engine, its ECU and its hydraulic load: develop, test and break your controller on a laptop, in CI and on a cheap STM32G431 board today. Or be the engine's own ECU: since v0.4 your firmware can read the crank and cam and fire the injectors. Since v0.5 a machine can have two engines, which find each other by J1939 address claiming, and since v0.6 there is a ship's two-stroke on its propeller, for the bridge's remote control. No engine required.
@@ -109,9 +109,9 @@
 
     <section id="today" aria-labelledby="today-h">
       <div class="wrap">
-        <div class="kicker">// what runs today · v0.9.0</div>
+        <div class="kicker">// what runs today · v1.0.0</div>
         <h2 id="today-h">A complete control loop, on the bus, in CI.</h2>
-        <p class="intro">A Level 1 machine: a controller asks a simulated engine for speed over J1939 while a hydraulic hoist loads it, and tests prove what happens, also when the bus, the engine or the controller itself fails. Since version 0.1 the controller runs on a real board (0.2), an acceptance suite grades any controller by its frames (0.2.1), the board is tested with one command (0.2.2), faults are injected and their reactions traced to safety requirements (0.3.1), every run writes its frames (0.3.2), and the controller reports its own faults (0.3.3). Since 0.4 there is a second way to use it: <a href="#level2">Level 2</a>, your firmware as the engine ECU. Since 0.5 the machines are profiles, and a machine can run two engines on one bus. Since 0.6 a second kind of engine, a marine two-stroke, runs on the same bench through one plant interface. Since 0.7 a ship's electrical plant, with a power management system as the device under test. Since 0.8 a machine controller governs an engine ECU, both devices under test in one loop. Since 0.9 a two-engine crane moves, its four movements sharing one pump under a load moment limiter. Every claim below points at the code that backs it.</p>
+        <p class="intro">A Level 1 machine: a controller asks a simulated engine for speed over J1939 while a hydraulic hoist loads it, and tests prove what happens, also when the bus, the engine or the controller itself fails. Since version 0.1 the controller runs on a real board (0.2), an acceptance suite grades any controller by its frames (0.2.1), the board is tested with one command (0.2.2), faults are injected and their reactions traced to safety requirements (0.3.1), every run writes its frames (0.3.2), and the controller reports its own faults (0.3.3). Since 0.4 there is a second way to use it: <a href="#level2">Level 2</a>, your firmware as the engine ECU. Since 0.5 the machines are profiles, and a machine can run two engines on one bus. Since 0.6 a second kind of engine, a marine two-stroke, runs on the same bench through one plant interface. Since 0.7 a ship's electrical plant, with a power management system as the device under test. Since 0.8 a machine controller governs an engine ECU, both devices under test in one loop. Since 0.9 a two-engine crane moves, its four movements sharing one pump under a load moment limiter. Since 1.0 the units your firmware can call are a public API kept under semantic versioning, and both levels run on boards at once. Every claim below points at the code that backs it.</p>
         <div class="grid">
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 12V5"/><circle cx="12" cy="5" r="1.5" fill="currentColor"/></svg></div>
@@ -134,7 +134,7 @@
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9l3 3-3 3M13 15h3"/></svg></div>
             <h3>A controller that goes to firmware</h3>
-            <p>The reference machine controller is plain C that depends on three standard headers. CI builds it for a Cortex-M4F on every push, with the reference propulsion controller, the power management system, the codecs and the engine ECU's logic: 16,823 bytes of code at <code>MinSizeRel</code>, no <code>double</code>, nothing from libc but <code>memset</code>. On the reference board it runs under a watchdog.</p>
+            <p>The reference machine controller is plain C that depends on three standard headers. CI builds it for a Cortex-M4F on every push, with the reference propulsion controller, the power management system, the codecs and the engine ECU's logic: 17,327 bytes of code at <code>MinSizeRel</code>, no <code>double</code>, nothing from libc but <code>memset</code>. On the reference board it runs under a watchdog.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/portable">portable/</a></div>
           </article>
           <article class="card">
@@ -146,7 +146,7 @@
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
             <h3>Tests that can fail</h3>
-            <p>Closed-loop tests, sanitizers, and 220 deliberate mutations: CI breaks each safety behaviour on purpose and requires the suite to notice, and broken controllers must fail the acceptance suite. Forty-one numbered safety requirements are each traced to a test. Every pull request's traces are compared, byte for byte, with its base.</p>
+            <p>Closed-loop tests, sanitizers, and 230 deliberate mutations: CI breaks each safety behaviour on purpose and requires the suite to notice, and broken controllers must fail the acceptance suite. Forty-two numbered safety requirements are each traced to a test. Every pull request's traces are compared, byte for byte, with its base.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/mutation_check.sh">tools/mutation_check.sh</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/compare_traces.sh">compare_traces.sh</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/safety.md">safety.md</a></div>
           </article>
           <article class="card">
@@ -581,9 +581,17 @@
               <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v0.9.0">v0.9.0</a></li>
             </ul>
           </li>
-          <li>
-            <div class="tl-head"><span class="tl-ver">v1.0</span><span class="tl-title">The embedded control API</span></div>
+          <li class="done">
+            <div class="tl-head"><span class="tl-ver">v1.0</span><span class="tl-title">The embedded control API</span><span class="chip now">done</span></div>
             <p>Your firmware at Level 1 and at Level 2 in the loop at once, one governing the other over J1939, through an embedded control API that open-crank exposes and documents. The machine controller runs as firmware on a second board on the bus, where v0.8 and v0.9 run it on the host.</p>
+            <ul class="pending">
+              <li class="done">a public API under semantic versioning: the J1939 codecs and the call pattern of the four reference units, <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/v1.0.0/docs/api.md">documented</a>, checked in CI against a snapshot and by an example built only against the installed headers</li>
+              <li class="done">on two boards, the controller on the second governing the engine ECU on the first: every Level 2 scenario passes, and the controller's TSC1 every 10.00 ms at p50 and at most 10.54 ms at p99</li>
+              <li class="done">on the crane, the pump eases down at a release: the engine peaks at 1895 rpm on the board, where v0.9.0 came within 53 rpm of the overspeed fault</li>
+              <li class="done">the reference engine ECU reports its torque as J1939 defines it, as the simulated one does</li>
+              <li class="done">the vessel and the power plant pass again with their controllers on the second board</li>
+              <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v1.0.0">v1.0.0</a></li>
+            </ul>
           </li>
         </ol>
         <div class="side-track">
