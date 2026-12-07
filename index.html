@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Open Heavy Machinery: open-tick v0.5.0, open-crank v1.0.0 and open-rig v0.5, machines that answer back">
+  <meta property="og:image:alt" content="Open Heavy Machinery: open-tick v0.6.0, open-crank v1.0.0 and open-rig v0.5, machines that answer back">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="assets/site.css">
@@ -79,7 +79,7 @@
         <figure class="term" aria-labelledby="board-caption">
           <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>github.com/Open-Heavy-Machinery</span></div>
           <ul class="board">
-            <li><a class="name" href="open-tick/">open-tick</a><span class="ver">v0.5.0</span><span class="state">● done</span><span class="what">One clock, scenarios as data, traces, CAN / CAN FD bridges with transport faults, frame logs, an oracle that grades by frames, a Tang Nano 20K bridge that puts a machine on your microcontroller's pins, and machines described as YAML profiles, compiled to C. The core every project runs on.</span></li>
+            <li><a class="name" href="open-tick/">open-tick</a><span class="ver">v0.6.0</span><span class="state">● done</span><span class="what">One clock, scenarios as data, traces, CAN / CAN FD bridges with transport faults, frame logs, an oracle that grades by frames, a Tang Nano 20K bridge that puts a machine on your microcontroller's pins, machines described as YAML profiles, compiled to C, and a lockstep link to a physics engine it does not write, running as a peer process. The core every project runs on.</span></li>
             <li><a class="name" href="open-crank/">open-crank</a><span class="ver">v1.0.0</span><span class="state">● done</span><span class="what">A heavy-duty diesel that answers back: over J1939 to your machine controller, and on the pins to your own engine ECU. Plant, hydraulic load, two engines on one machine that find each other by J1939 address claiming, a marine two-stroke on its propeller, a ship's electrical plant with your power management system, your machine controller governing your engine ECU, a two-engine crane whose four movements share one pump, and the faults to test against. From 1.0.0 an embedded control API kept under semantic versioning. Runs on open-tick.</span></li>
             <li><a class="name" href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a><span class="ver">v0.5</span><span class="state">● done</span><span class="what">A static browser viewer for open-tick traces: one trace, or two on the same time axis, with the oracle's verdicts drawn over them and the bus beside them, every frame decoded with a DBC, J1939 included. Its cluster strip shows what the cab's instruments would show, read from the bus, and a play head replays the run. It draws the machine too, as a chain of joints read from the trace. <a href="https://open-heavy-machinery.github.io/open-rig/">Open it in your browser</a>; nothing is uploaded.</span></li>
             <li><span class="name">open-robots</span><span class="ver">—</span><span class="state planned">○ future, after open-crank</span><span class="what">DC motors, encoders and IMUs for robot firmware, on open-tick, with no J1939.</span></li>
@@ -118,7 +118,7 @@
         <p class="intro">Each machine is its own project with its own physics and protocols. What they share lives in open-tick, and nothing is moved there until a second machine needs it. <strong>open-crank is the priority.</strong> open-tick grows only when open-crank needs it; sibling applications such as open-robots come later.</p>
         <div class="family">
           <article class="project">
-            <div class="top"><span class="pname">open-tick</span><span class="chip now">v0.5.0 done</span></div>
+            <div class="top"><span class="pname">open-tick</span><span class="chip now">v0.6.0 done</span></div>
             <h3>The beat a simulated machine keeps.</h3>
             <p>Simulated time that never reads a clock, and the bridges that carry a machine's signals to real silicon.</p>
             <ul>
@@ -131,6 +131,7 @@
               <li>a Tang Nano 20K bridge: a 60−2 crank and a cam on your pins, injector pulses captured, the run paced by the bridge's clock</li>
               <li>a fidelity contract: a run the bridge cannot hold is refused</li>
               <li>profiles: machines described in reviewable YAML and compiled to C, with the provenance of every value checked</li>
+              <li>co-simulation: a physics engine it does not write, such as MuJoCo, as a peer process in lockstep with the machine's step</li>
             </ul>
             <div class="links"><a class="main" href="open-tick/">open-tick</a><a href="https://github.com/Open-Heavy-Machinery/open-tick">GitHub</a></div>
           </article>
@@ -257,7 +258,7 @@
         <p class="intro">Pre-alpha does not mean unchecked. These are results from the projects' own CI, and each links to where it is checked.</p>
         <div class="stats">
           <div class="stat"><div class="value">6 / 6</div><div class="label">open-crank scenarios with byte-identical traces after open-tick's extraction (<a href="https://github.com/Open-Heavy-Machinery/open-crank/pull/1">#1</a>)</div></div>
-          <div class="stat"><div class="value">230 + 104</div><div class="label">deliberate mutations, in <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/mutation_check.sh">open-crank</a> and <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/tools/mutation_check.sh">open-tick</a>, and 17 more in open-tick's <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/gateware/tang_nano_20k/sim/mutations.sh">gateware</a>, each caught by the tests</div></div>
+          <div class="stat"><div class="value">230 + 114</div><div class="label">deliberate mutations, in <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/mutation_check.sh">open-crank</a> and <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/tools/mutation_check.sh">open-tick</a>, and 17 more in open-tick's <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/gateware/tang_nano_20k/sim/mutations.sh">gateware</a>, each caught by the tests</div></div>
           <div class="stat"><div class="value">17,327 B</div><div class="label">open-crank's <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/check_portable.sh">firmware zone</a>, the reference machine and propulsion controllers, the power management system, the engine ECU's logic and the codecs, built for a Cortex-M4F at <code>MinSizeRel</code>, with no <code>double</code> and nothing from libc but <code>memset</code></div></div>
           <div class="stat"><div class="value">CAN FD</div><div class="label">64-byte frames round-tripped through open-tick's SocketCAN bridge on <code>vcan</code> in CI</div></div>
         </div>
