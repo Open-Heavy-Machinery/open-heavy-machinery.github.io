@@ -431,6 +431,10 @@ capture0,from_dut,capture,<span class="v">25</span>,37,,
               <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-tick/releases/tag/v0.5.0">v0.5.0</a></li>
             </ul>
           </li>
+          <li>
+            <div class="tl-head"><span class="tl-ver">v0.6</span><span class="tl-title">Lockstep co-simulation link</span><span class="chip">planned</span></div>
+            <p>A physics engine this project does not write runs as a peer process, in lockstep with the core's step: a local socket, a handshake that names the vectors each way, then one request and one reply per step. The core owns time, and the peer reads no clock. Pulled by open-crank v1.1, which puts MuJoCo's crane from <a href="https://github.com/Open-Heavy-Machinery/open-crane">open-crane</a> behind its load port. Designed on 2026-12-07; not started <em>(planned)</em>.</p>
+          </li>
         </ol>
         <div class="side-track">
           <div class="tl-head"><span class="tl-ver">Track R</span><span class="tl-title">Renode virtual-time driver</span><span class="chip">parallel</span></div>
