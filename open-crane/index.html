@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/open-crane/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="open-crane v0.3.0: open-crank's reference controller on a board against MuJoCo's crane in real time, eight scenarios, 101 of 101 criteria">
+  <meta property="og:image:alt" content="open-crane v0.4.0: open-crank's reference controller on a board against MuJoCo's crane in real time, eight scenarios, 101 of 101 criteria">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="../assets/site.css">
@@ -61,10 +61,10 @@
     <div class="hero" id="top">
       <div class="wrap">
         <div>
-          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crane · v0.3.0<span class="long"> · the board against MuJoCo</span></div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crane · v0.4.0<span class="long"> · the virtual cab</span></div>
           <h1>The crane, in a <em>physics engine.</em></h1>
           <p class="lede">
-            <strong>open-crane</strong> is a mobile crane in <a href="https://mujoco.org">MuJoCo</a>, a physics engine this family does not write. Drive it yourself, or connect it to <a href="../open-crank/">open-crank</a>: it shows open-crank's crane moving, live from the CAN bus, and then computes that crane's mechanics in lockstep with open-crank's bench, while the hydraulics and your controller stay where they were. It is the first machine of the family that lives in a 3D engine, in a project of its own.
+            <strong>open-crane</strong> is a mobile crane in <a href="https://mujoco.org">MuJoCo</a>, a physics engine this family does not write. Drive it yourself, or connect it to <a href="../open-crank/">open-crank</a>: it shows open-crank's crane moving, live from the CAN bus, and then computes that crane's mechanics in lockstep with open-crank's bench, while the hydraulics and your controller stay where they were. You can operate it yourself from a cab in your browser, through the bus. It is the first machine of the family that lives in a 3D engine, in a project of its own.
           </p>
           <div class="cta">
             <a class="btn primary" href="https://github.com/Open-Heavy-Machinery/open-crane">
@@ -78,6 +78,7 @@
             <li>installs without sudo, pinned by SHA-256</li>
             <li>open-crank's crane, through the load port</li>
             <li>passed against a board on a real bus</li>
+            <li>a cab in your browser, on the bus</li>
           </ul>
         </div>
 
@@ -105,24 +106,25 @@ slew_stop_sway        11 of 11   0.218 ms
       <div class="wrap">
         <div class="kicker">// see it</div>
         <h2 id="see-h">Two cranes, one engine.</h2>
-        <p class="intro">The crane you drive with the keyboard, and the crane open-crank simulates, drawn by the same MuJoCo. The first three are from open-crane's <a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/README.md">README</a>; the last two were rendered offscreen from open-crane v0.3.0 with this site's <a href="https://github.com/Open-Heavy-Machinery/open-heavy-machinery.github.io/blob/main/tools/crane/render.py">tools/crane/render.py</a>.</p>
+        <p class="intro">The crane you drive with the keyboard, and the crane open-crank simulates, drawn by the same MuJoCo. The first three are from open-crane's <a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.4.0/README.md">README</a>; the puppet and the peer were rendered offscreen from open-crane v0.3.0 with this site's <a href="https://github.com/Open-Heavy-Machinery/open-heavy-machinery.github.io/blob/main/tools/crane/render.py">tools/crane/render.py</a>; the cab is a screenshot of its page in headless Chrome during a run of open-crane v0.4.0 against open-crank v1.2.0 and MuJoCo.</p>
         <div class="gallery">
           <figure><img src="img/drive.jpg" width="1280" height="720" loading="lazy" alt="A yellow six-axle mobile crane on its outriggers, boom raised, beside a blue container on a grey checkered ground"><figcaption>On its outriggers, the boom up: the sandbox's LTM 1400-6.1-class crane.</figcaption></figure>
           <figure><img src="img/demo.jpg" width="1280" height="720" loading="lazy" alt="The crane lifting a blue container on slings"><figcaption>The pick-and-place demo: a 12 t container on slings, under the crane's own load moment indicator.</figcaption></figure>
           <figure><img src="img/hud.jpg" width="1280" height="720" loading="lazy" alt="Close view of the crane with its keyboard help on the left and the load moment indicator's readings on the right"><figcaption>The viewer, with the keyboard help and the indicator's readings: radius, load, utilisation.</figcaption></figure>
         </div>
-        <div class="gallery two">
+        <div class="gallery">
           <figure><img src="img/puppet.jpg" width="1280" height="720" loading="lazy" alt="The crane in MuJoCo posed with its boom raised, from a trace of open-crank's crane"><figcaption><strong>The puppet view:</strong> open-crank's crane, posed from one of its traces. MuJoCo draws what open-crank computed and runs no physics.</figcaption></figure>
           <figure><img src="img/sway.jpg" width="1280" height="720" loading="lazy" alt="The boom60-shaped crane in MuJoCo, its hook rope swung to one side of the boom"><figcaption><strong>The peer:</strong> the model shaped like open-crank's crane, 3.6 s after a slew stops with 15 t on the hook: the rope swings 2.9 m across the boom, a sway the CAN bus does not carry.</figcaption></figure>
+          <figure><img src="img/cab.jpg" width="1280" height="720" loading="lazy" alt="The virtual cab's page: two master switches on the sides, the load moment limiter's bar at 96.5 % with the pre-warning lamp lit, the crane's load and radius, and the engine's speed, coolant and oil pressure"><figcaption><strong>The cab:</strong> the boom luffed down with the → key, 20 t on the hook (the cab computes 19.8 t from the sensors), MuJoCo computing the crane. The limiter's pre-warning is lit at 96.5 %; the cut comes at 100 %.</figcaption></figure>
         </div>
       </div>
     </section>
 
     <section id="today" aria-labelledby="today-h">
       <div class="wrap">
-        <div class="kicker">// what runs today · v0.3.0</div>
+        <div class="kicker">// what runs today · v0.4.0</div>
         <h2 id="today-h">One crane to drive, one crane to test against.</h2>
-        <p class="intro">The repository began as a drivable crane. Version 0.1 made it a view of open-crank's crane, 0.2 its physics in lockstep with open-crank's bench, and 0.3 that physics against a controller on a real board, in real time. Every claim below points at the file that backs it.</p>
+        <p class="intro">The repository began as a drivable crane. Version 0.1 made it a view of open-crank's crane, 0.2 its physics in lockstep with open-crank's bench, 0.3 that physics against a controller on a real board, in real time, and 0.4 a cab for a person to operate it. Every claim below points at the file that backs it.</p>
         <div class="grid">
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h8M8 21V9l12-5M8 9l4 4M20 4v8"/></svg></div>
@@ -159,6 +161,12 @@ slew_stop_sway        11 of 11   0.218 ms
             <h3>The sway the bus cannot carry</h3>
             <p>After each step the peer sends its whole state over UDP on localhost, outside the lockstep, and the view draws it, the hook's sway included. Nothing waits for it, and it sends nothing back.</p>
             <div class="where"><code>ohm_view.py --state</code> · <code>ohm/state.py</code></div>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+            <h3>A cab in your browser</h3>
+            <p>A node of its own on the CAN bus, at J1939's address for a cab controller, sending open-crank's levers and operator frame every 20 ms. Its page has the two master switches, on sliders and keys, and the instruments a cab shows, all read from the bus: engine speed, coolant, oil pressure, the lamps, and the limiter's bar with its warning, its cut and a buzzer. Close the page and neutral levers are on the bus within 200 ms. On <code>vcan</code> in CI, against open-crank v1.2.0 and MuJoCo, a lever reaches its spool within 40 ms.</p>
+            <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.4.0/docs/cab.md">docs/cab.md</a> · <code>ohm_cab.py</code></div>
           </article>
         </div>
       </div>
@@ -214,6 +222,7 @@ slew_stop_sway        11 of 11   0.218 ms
             <li>Drive the crane, or press P for the pick-and-place demo.</li>
             <li>Replay one of open-crank's crane traces in the puppet view.</li>
             <li>With open-crank built, run its crane with MuJoCo as the peer, and watch it with <code>--state</code>.</li>
+            <li>With open-crank v1.2.0, operate that crane yourself from the cab (<a href="https://github.com/Open-Heavy-Machinery/open-crane#with-open-crank-the-virtual-cab">the steps</a>).</li>
           </ul>
         </div>
         <div class="code">
@@ -233,7 +242,7 @@ slew_stop_sway        11 of 11   0.218 ms
       <div class="wrap">
         <div class="kicker">// direction</div>
         <h2 id="roadmap-h">From a view to physics on the bus.</h2>
-        <p class="intro">No dates. The full plan with exit criteria is in <a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/ROADMAP.md">ROADMAP.md</a>.</p>
+        <p class="intro">No dates. The full plan with exit criteria is in <a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.4.0/ROADMAP.md">ROADMAP.md</a>.</p>
         <ol class="timeline">
           <li class="done">
             <div class="tl-head"><span class="tl-ver">v0.1</span><span class="tl-title">The puppet view</span><span class="chip now">done</span></div>
@@ -262,8 +271,18 @@ slew_stop_sway        11 of 11   0.218 ms
               <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crane/releases/tag/v0.3.0">v0.3.0</a></li>
             </ul>
           </li>
+          <li class="done">
+            <div class="tl-head"><span class="tl-ver">v0.4</span><span class="tl-title">The virtual cab</span><span class="chip now">done</span></div>
+            <p>A person operates open-crank's crane from a page, with the instruments a cab shows, as a node of its own on the bus. It needs open-crank v1.2's free operation.</p>
+            <ul class="pending">
+              <li class="done">levers to spools within 40 ms; a quiet page gives neutral levers within 200 ms; every instrument within its message's resolution</li>
+              <li class="done">into overload: the warning from 90 %, the cut and the buzzer at 100 %, on the kinematic crane and on MuJoCo's</li>
+              <li class="done">the layout from real cabs' operating manuals, cited; no new dependency</li>
+              <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crane/releases/tag/v0.4.0">v0.4.0</a></li>
+            </ul>
+          </li>
           <li>
-            <div class="tl-head"><span class="tl-ver">v0.4</span><span class="tl-title">The LTM 1400-6.1's published specifications</span><span class="chip">planned</span></div>
+            <div class="tl-head"><span class="tl-ver">v0.5</span><span class="tl-title">The LTM 1400-6.1's published specifications</span><span class="chip">planned</span></div>
             <p>This repository's own crane brought to the published specifications, figures read and cited. Its design is still to come.</p>
           </li>
         </ol>
@@ -282,6 +301,7 @@ slew_stop_sway        11 of 11   0.218 ms
               <li><strong>A crane in a physics engine</strong>, and a peer for open-crank's crane through its load port.</li>
               <li><strong>Deterministic in lockstep</strong>: it reads no clock, and one run's states were identical on every machine measured.</li>
               <li><strong>Measured on a board</strong>, with the evidence in the repository.</li>
+              <li><strong>Operable by a person</strong>, from a cab that speaks only the documented bus.</li>
               <li><strong>The first machine in a 3D engine</strong>, in a project of its own.</li>
             </ul>
           </div>
