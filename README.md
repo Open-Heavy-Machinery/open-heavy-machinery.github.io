@@ -11,12 +11,13 @@ Plain HTML and CSS, served by GitHub Pages from `main`. There is no build step a
 | `index.html` | The organisation: mission, how it started, the projects, how they fit, verified results, roadmap overview, principles, how to get involved |
 | `open-tick/index.html` | open-tick, the core: what runs today, the flywheel example, transports and the fidelity contract, the extraction from open-crank, the Tang Nano 20K bridge on the pins, roadmap |
 | `open-crank/index.html` | open-crank, the heavy-duty diesel: J1939 frames, the hoist step chart, how it works, quick start, the board, Level 2, roadmap |
+| `open-crane/index.html` | open-crane, the crane in MuJoCo, the first machine in a 3D engine: what runs, how it meets open-crank and open-tick, the board run, quick start, roadmap |
 | `assets/site.css` | Shared styles. The palette and type are defined once in `:root` |
 | `assets/logo/` | The logo as SVG, PNG and JPG (mark, light mark, icon, wordmarks), its inline HTML ready to paste, and the palette, on a page of its own (`assets/logo/index.html`) |
 
 Every page links to open-rig's viewer, served by GitHub Pages at [`/open-rig/`](https://open-heavy-machinery.github.io/open-rig/) from its own repository, and to the wiki, in its top bar and its footer. The wiki is a repository of its own, [`open-wiki`](https://github.com/Open-Heavy-Machinery/open-wiki), served by GitHub Pages at [`/open-wiki/`](https://open-heavy-machinery.github.io/open-wiki/); its links are absolute, because it is not in this repository.
 
-Each page has its own social card (`og-card.png`, `open-tick/og-card.png`, `open-crank/og-card.png`).
+Each page has its own social card (`og-card.png`, `open-tick/og-card.png`, `open-crank/og-card.png`, `open-crane/og-card.png`).
 
 ## Preview
 
@@ -24,7 +25,7 @@ Open `index.html` in a browser. Every link between pages is relative, so the sit
 
 ## Social cards
 
-`tools/og/render.sh` renders the three cards from the HTML templates in `tools/og/`, with headless Chrome. The data in each card is real: open-crank's Level 2 run of `hoist_step` on the board (`docs/measurements/2026-11-28-hil/`), its trace for open-crank and its hard-run budget for open-tick (each template says which file, commit and md5). Re-render them when a version on the site changes.
+`tools/og/render.sh` renders the four cards from the HTML templates in `tools/og/`, with headless Chrome. The data in each card is real: open-crank's Level 2 run of `hoist_step` on the board (`docs/measurements/2026-11-28-hil/`), its trace for open-crank and its hard-run budget for open-tick, and open-crane's board run of v0.3 (each template says which file, commit and md5, or which tag). Re-render them when a version on the site changes.
 
 ## Logo files
 

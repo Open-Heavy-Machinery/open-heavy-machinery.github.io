@@ -16,3 +16,4 @@ render() { # template output
 render home.html "$ROOT/og-card.png"
 render open-tick.html "$ROOT/open-tick/og-card.png"
 render open-crank.html "$ROOT/open-crank/og-card.png"
+render open-crane.html "$ROOT/open-crane/og-card.png"
