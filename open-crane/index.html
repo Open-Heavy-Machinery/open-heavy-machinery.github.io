@@ -38,6 +38,7 @@
         Open Heavy Machinery
       </a>
       <nav class="topnav" aria-label="Primary">
+        <a href="#see">See it</a>
         <a href="#today">What runs</a>
         <a href="#how">How it works</a>
         <a href="#board">On the board</a>
@@ -99,6 +100,23 @@ slew_stop_sway        11 of 11   0.218 ms
         </figure>
       </div>
     </div>
+
+    <section id="see" aria-labelledby="see-h">
+      <div class="wrap">
+        <div class="kicker">// see it</div>
+        <h2 id="see-h">Two cranes, one engine.</h2>
+        <p class="intro">The crane you drive with the keyboard, and the crane open-crank simulates, drawn by the same MuJoCo. The first three are from open-crane's <a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/README.md">README</a>; the last two were rendered offscreen from open-crane v0.3.0 with this site's <a href="https://github.com/Open-Heavy-Machinery/open-heavy-machinery.github.io/blob/main/tools/crane/render.py">tools/crane/render.py</a>.</p>
+        <div class="gallery">
+          <figure><img src="img/drive.jpg" width="1280" height="720" loading="lazy" alt="A yellow six-axle mobile crane on its outriggers, boom raised, beside a blue container on a grey checkered ground"><figcaption>On its outriggers, the boom up: the sandbox's LTM 1400-6.1-class crane.</figcaption></figure>
+          <figure><img src="img/demo.jpg" width="1280" height="720" loading="lazy" alt="The crane lifting a blue container on slings"><figcaption>The pick-and-place demo: a 12 t container on slings, under the crane's own load moment indicator.</figcaption></figure>
+          <figure><img src="img/hud.jpg" width="1280" height="720" loading="lazy" alt="Close view of the crane with its keyboard help on the left and the load moment indicator's readings on the right"><figcaption>The viewer, with the keyboard help and the indicator's readings: radius, load, utilisation.</figcaption></figure>
+        </div>
+        <div class="gallery two">
+          <figure><img src="img/puppet.jpg" width="1280" height="720" loading="lazy" alt="The crane in MuJoCo posed with its boom raised, from a trace of open-crank's crane"><figcaption><strong>The puppet view:</strong> open-crank's crane, posed from one of its traces. MuJoCo draws what open-crank computed and runs no physics.</figcaption></figure>
+          <figure><img src="img/sway.jpg" width="1280" height="720" loading="lazy" alt="The boom60-shaped crane in MuJoCo, its hook rope swung to one side of the boom"><figcaption><strong>The peer:</strong> the model shaped like open-crank's crane, 3.6 s after a slew stops with 15 t on the hook: the rope swings 2.9 m across the boom, a sway the CAN bus does not carry.</figcaption></figure>
+        </div>
+      </div>
+    </section>
 
     <section id="today" aria-labelledby="today-h">
       <div class="wrap">

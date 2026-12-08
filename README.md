@@ -11,7 +11,7 @@ Plain HTML and CSS, served by GitHub Pages from `main`. There is no build step a
 | `index.html` | The organisation: mission, how it started, the projects, how they fit, verified results, roadmap overview, principles, how to get involved |
 | `open-tick/index.html` | open-tick, the core: what runs today, the flywheel example, transports and the fidelity contract, the extraction from open-crank, the Tang Nano 20K bridge on the pins, roadmap |
 | `open-crank/index.html` | open-crank, the heavy-duty diesel: J1939 frames, the hoist step chart, how it works, quick start, the board, Level 2, roadmap |
-| `open-crane/index.html` | open-crane, the crane in MuJoCo, the first machine in a 3D engine: what runs, how it meets open-crank and open-tick, the board run, quick start, roadmap |
+| `open-crane/index.html` | open-crane, the crane in MuJoCo, the first machine in a 3D engine: its images, what runs, how it meets open-crank and open-tick, the board run, quick start, roadmap. `open-crane/img/` holds three images from open-crane's README and two rendered by `tools/crane/render.py` from open-crane v0.3.0 |
 | `assets/site.css` | Shared styles. The palette and type are defined once in `:root` |
 | `assets/logo/` | The logo as SVG, PNG and JPG (mark, light mark, icon, wordmarks), its inline HTML ready to paste, and the palette, on a page of its own (`assets/logo/index.html`) |
 
