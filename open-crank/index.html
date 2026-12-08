@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/open-crank/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="open-crank v1.2.0: engine speed through a hydraulic load step with the reference engine ECU on a real board (a v0.4.0 run), and where its injections landed">
+  <meta property="og:image:alt" content="open-crank v1.3.0: engine speed through a hydraulic load step with the reference engine ECU on a real board (a v0.4.0 run), and where its injections landed">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="../assets/site.css">
@@ -60,7 +60,7 @@
     <div class="hero" id="top">
       <div class="wrap">
         <div>
-          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crank · v1.2.0<span class="long"> · free operation, a cab on the bus</span></div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crank · v1.3.0<span class="long"> · the limiter's cut held</span></div>
           <h1>A heavy-duty diesel that <em>answers back.</em></h1>
           <p class="lede">
             Connect your own firmware over <strong>J1939</strong> and practise against an engine you could never keep at home. <strong>open-crank</strong> simulates the engine, its ECU and its hydraulic load: develop, test and break your controller on a laptop, in CI and on a cheap STM32G431 board today. Or be the engine's own ECU: since v0.4 your firmware can read the crank and cam and fire the injectors. Since v0.5 a machine can have two engines, which find each other by J1939 address claiming, and since v0.6 there is a ship's two-stroke on its propeller, for the bridge's remote control. No engine required.
@@ -109,7 +109,7 @@
 
     <section id="today" aria-labelledby="today-h">
       <div class="wrap">
-        <div class="kicker">// what runs today · v1.2.0</div>
+        <div class="kicker">// what runs today · v1.3.0</div>
         <h2 id="today-h">A complete control loop, on the bus, in CI.</h2>
         <p class="intro">A Level 1 machine: a controller asks a simulated engine for speed over J1939 while a hydraulic hoist loads it, and tests prove what happens, also when the bus, the engine or the controller itself fails. Since version 0.1 the controller runs on a real board (0.2), an acceptance suite grades any controller by its frames (0.2.1), the board is tested with one command (0.2.2), faults are injected and their reactions traced to safety requirements (0.3.1), every run writes its frames (0.3.2), and the controller reports its own faults (0.3.3). Since 0.4 there is a second way to use it: <a href="#level2">Level 2</a>, your firmware as the engine ECU. Since 0.5 the machines are profiles, and a machine can run two engines on one bus. Since 0.6 a second kind of engine, a marine two-stroke, runs on the same bench through one plant interface. Since 0.7 a ship's electrical plant, with a power management system as the device under test. Since 0.8 a machine controller governs an engine ECU, both devices under test in one loop. Since 0.9 a two-engine crane moves, its four movements sharing one pump under a load moment limiter. Since 1.0 the units your firmware can call are a public API kept under semantic versioning, and both levels run on boards at once. Since 1.1 the crane's mechanics can come from MuJoCo, a physics engine this repository does not write, in lockstep behind the load port. Since 1.2 the crane can run free: a cab of your own on the bus drives its levers, with no script. Every claim below points at the code that backs it.</p>
         <div class="grid">
@@ -146,7 +146,7 @@
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
             <h3>Tests that can fail</h3>
-            <p>Closed-loop tests, sanitizers, and 237 deliberate mutations: CI breaks each safety behaviour on purpose and requires the suite to notice, and broken controllers must fail the acceptance suite. Forty-two numbered safety requirements are each traced to a test. Every pull request's traces are compared, byte for byte, with its base.</p>
+            <p>Closed-loop tests, sanitizers, and 239 deliberate mutations: CI breaks each safety behaviour on purpose and requires the suite to notice, and broken controllers must fail the acceptance suite. Forty-three numbered safety requirements are each traced to a test. Every pull request's traces are compared, byte for byte, with its base.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/mutation_check.sh">tools/mutation_check.sh</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/tools/compare_traces.sh">compare_traces.sh</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/safety.md">safety.md</a></div>
           </article>
           <article class="card">
@@ -617,6 +617,16 @@
               <li class="done">Ctrl+C ends a run with <code>--cab</code> with its verdicts, graded up to the last step; without <code>--cab</code> it still gives none</li>
               <li class="done">checked on a virtual CAN bus with a scripted cab, against the kinematic crane and against MuJoCo; every earlier trace byte-identical</li>
               <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v1.2.0">v1.2.0</a></li>
+            </ul>
+          </li>
+          <li class="done">
+            <div class="tl-head"><span class="tl-ver">v1.3</span><span class="tl-title">The limiter's cut held</span><span class="chip now">done</span></div>
+            <p>Found on the board in the first demo, with a person at open-crane's virtual cab and MuJoCo's crane: with a lever held, the load moment limiter's cut came and went in a cycle of about 8 s: once the crane stopped, its utilisation fell back under 100 % and the cut let go. Now a movement the limiter cut (hoisting up, luffing down, telescoping out) stays cut until a fresh lever returns to neutral or reverses (SR-43). How a cut is released is this project's design: no standard consulted fixes it.</p>
+            <ul class="pending">
+              <li class="done">a new scenario, <code>luff_down_held</code>, which a controller without the hold fails; the oracle keeps the same memory</li>
+              <li class="done">on the board against MuJoCo: nine scripted crane scenarios, 113 of 113 criteria; with a person at the cab, the cut spool reopened 10 to 15 times in a run without the hold, and never with it</li>
+              <li class="done">the Level 1 board shows the limiter on two LEDs: green, red blinking from 90 %, red at the cut</li>
+              <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v1.3.0">v1.3.0</a>, after both boards passed Level 2</li>
             </ul>
           </li>
         </ol>
