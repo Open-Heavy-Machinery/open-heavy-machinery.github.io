@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>open-crane · the crane, in a physics engine · Open Heavy Machinery</title>
+  <meta name="description" content="open-crane is a mobile crane in MuJoCo, the first machine of Open Heavy Machinery that lives in a 3D physics engine: it shows open-crank's crane live from the CAN bus, then computes its mechanics in lockstep with open-crank's bench over open-tick's co-simulation link.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://open-heavy-machinery.github.io/open-crane/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f0883e' stroke-width='3'/%3E%3Ccircle cx='16' cy='9.5' r='3' fill='%23f0883e'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23f0883e'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Open Heavy Machinery">
+  <meta property="og:url" content="https://open-heavy-machinery.github.io/open-crane/">
+  <meta property="og:title" content="open-crane: the crane, in a physics engine">
+  <meta property="og:description" content="A mobile crane in MuJoCo that shows open-crank's crane, then computes its mechanics in lockstep, against a controller on a real board. Part of Open Heavy Machinery.">
+  <meta property="og:image" content="https://open-heavy-machinery.github.io/open-crane/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="open-crane v0.3.0: open-crank's reference controller on a board against MuJoCo's crane in real time, eight scenarios, 101 of 101 criteria">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Open Heavy Machinery, home">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="11" fill="none" stroke="#f0883e" stroke-width="3"/>
+          <line x1="16" y1="16" x2="16" y2="8.5" stroke="#f0883e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="16" cy="8.5" r="3.2" fill="#f0883e"/>
+          <circle cx="16" cy="16" r="2.2" fill="#0d1117" stroke="#f0883e" stroke-width="2"/>
+        </svg>
+        Open Heavy Machinery
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#today">What runs</a>
+        <a href="#how">How it works</a>
+        <a href="#board">On the board</a>
+        <a href="#roadmap">Roadmap</a>
+        <a class="viewer" href="https://open-heavy-machinery.github.io/open-rig/">Viewer</a>
+        <a class="wiki" href="https://open-heavy-machinery.github.io/open-wiki/">Wiki</a>
+        <a class="gh" href="https://github.com/Open-Heavy-Machinery/open-crane">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="org">
+      <div class="wrap">
+        <p>Open tools to practise and develop embedded control for machines you cannot keep at home, starting with heavy machinery.</p>
+        <p class="projects">Projects: <a href="../open-tick/">open-tick</a> · <a href="../open-crank/">open-crank</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a> · <a href="./" aria-current="page">open-crane</a> · <span class="soon">open-robots (planned)</span></p>
+      </div>
+    </div>
+
+    <div class="hero" id="top">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow"><span class="dot" aria-hidden="true"></span>open-crane · v0.3.0<span class="long"> · the board against MuJoCo</span></div>
+          <h1>The crane, in a <em>physics engine.</em></h1>
+          <p class="lede">
+            <strong>open-crane</strong> is a mobile crane in <a href="https://mujoco.org">MuJoCo</a>, a physics engine this family does not write. Drive it yourself, or connect it to <a href="../open-crank/">open-crank</a>: it shows open-crank's crane moving, live from the CAN bus, and then computes that crane's mechanics in lockstep with open-crank's bench, while the hydraulics and your controller stay where they were. It is the first machine of the family that lives in a 3D engine, in a project of its own.
+          </p>
+          <div class="cta">
+            <a class="btn primary" href="https://github.com/Open-Heavy-Machinery/open-crane">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              open-crane on GitHub
+            </a>
+            <a class="btn" href="#start">Run it in a minute</a>
+          </div>
+          <ul class="facts" aria-label="Key facts">
+            <li>Python and MuJoCo 3.17, Apache-2.0</li>
+            <li>installs without sudo, pinned by SHA-256</li>
+            <li>open-crank's crane, through the load port</li>
+            <li>passed against a board on a real bus</li>
+          </ul>
+        </div>
+
+        <figure class="term" aria-labelledby="board-caption">
+          <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>v0.3 · Level 1 board on CAN · MuJoCo in real time</span></div>
+          <div class="code" style="border: 0; border-radius: 0;">
+<pre>scenario              criteria   late p99
+movements_light       15 of 15   0.227 ms
+hoist_step_heavy      13 of 13   0.237 ms
+hoist_and_slew_heavy  13 of 13   0.247 ms
+all_four_heavy        11 of 11   0.237 ms
+luff_down_overload    13 of 13   0.224 ms
+tele_out_overload     13 of 13   0.233 ms
+hoist_over_chart      12 of 12   0.231 ms
+slew_stop_sway        11 of 11   0.218 ms
+
+101 of 101 criteria</pre>
+          </div>
+          <figcaption class="term-foot" id="board-caption">open-crank's reference controller on a NUCLEO-G431KB, graded by its CAN frames while MuJoCo computed the crane each 10 ms step (<a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/docs/measurements/2026-12-08-board-cosim/README.md">evidence</a>).</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <section id="today" aria-labelledby="today-h">
+      <div class="wrap">
+        <div class="kicker">// what runs today · v0.3.0</div>
+        <h2 id="today-h">One crane to drive, one crane to test against.</h2>
+        <p class="intro">The repository began as a drivable crane. Version 0.1 made it a view of open-crank's crane, 0.2 its physics in lockstep with open-crank's bench, and 0.3 that physics against a controller on a real board, in real time. Every claim below points at the file that backs it.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h8M8 21V9l12-5M8 9l4 4M20 4v8"/></svg></div>
+            <h3>A crane you can drive</h3>
+            <p>A six-axle all-terrain crane of the LTM 1400-6.1 class. Drive it, set it up on its outriggers, slew, luff, telescope and hoist, and pick up a 12 t container with slings. Its own load moment indicator stops a motion before the crane tips; without it, the crane really does tip. Most numbers are estimates, and there are no logos.</p>
+            <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/README.md">README</a> · <code>drive_crane.py</code></div>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20"/><path d="M6 12V7M10 12v5M14 12V7M18 12v5"/></svg></div>
+            <h3>The puppet view</h3>
+            <p>open-crank's crane, posed from the CAN bus or from a trace. It reads open-crank's own crane messages and EEC1, listens only and runs no physics, so it works the same in SIL and on a board. Live on <code>vcan</code> in CI, 1900 of 1900 poses matched the trace; on the two-board bench it followed the crane with a lag under 29 ms at p99.</p>
+            <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/docs/puppet-view.md">docs/puppet-view.md</a></div>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>The peer, in lockstep</h3>
+            <p>A model shaped like open-crank's crane, every figure read from its profile, so open-crank's load moment limiter reads it as calibrated. open-crank starts the peer and steps it over open-tick's co-simulation link: five MuJoCo steps of 2 ms for each 10 ms of the bench, and no clock read. It runs 40 to 52 times faster than real time.</p>
+            <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/docs/cosim.md">docs/cosim.md</a> · <code>ohm_cosim.py</code> · <code>boom60.xml</code></div>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+            <h3>Physics that checks out</h3>
+            <p>Tolerances written in the tests before measuring. The limiter's load from MuJoCo's luffing force is within 0.33 % of the hook's mass, from 2 to 40 t. After a slew stops, the hook swings with a period within 1 % of a pendulum's.</p>
+            <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/docs/cosim.md#tests-and-measurements">tests and measurements</a> · <code>tests/test_cosim.py</code></div>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
+            <h3>Deterministic, and measured</h3>
+            <p>The same run's states have one SHA-256 on the maintainer's machine and on CI's Ubuntu 22.04 and 24.04, all x86_64. Through open-crank, its eight MuJoCo scenarios on CI are identical byte for byte to the reference recorded on the maintainer's machine.</p>
+            <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/ROADMAP.md#v02-cut-1-lockstep-in-sil">ROADMAP v0.2</a></div>
+          </article>
+          <article class="card">
+            <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9l3 3-3 3M13 15h3"/></svg></div>
+            <h3>The sway the bus cannot carry</h3>
+            <p>After each step the peer sends its whole state over UDP on localhost, outside the lockstep, and the view draws it, the hook's sway included. Nothing waits for it, and it sends nothing back.</p>
+            <div class="where"><code>ohm_view.py --state</code> · <code>ohm/state.py</code></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <div class="kicker">// how it works</div>
+        <h2 id="how-h">Each signal has one owner.</h2>
+        <p class="intro">MuJoCo takes the crane's mechanics and nothing else. The boundary is open-crank's load port: what crosses it each step is named in the link's handshake, and a peer that is missing, slow or gone ends the run with a named error, never a guess.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>open-crank keeps the hydraulics</h3>
+            <p>The pump, the flow sharing, relief, the stalls and the torque on the engine. Each step it sends, per movement, a speed target and a force limit, relief times the movement's displacement, so a stall against relief happens in the physics. Your controller and its embedded API do not change.</p>
+            <div class="where"><a href="../open-crank/">open-crank</a> · <code>crane_mj</code></div>
+          </article>
+          <article class="card">
+            <h3>open-tick keeps the time</h3>
+            <p>Its lockstep link over a local socket: the bench owns time, sends one step and waits for the answer. The peer declares the bench's step, and the link refuses one that declares another.</p>
+            <div class="where"><a href="../open-tick/">open-tick</a> · co-simulation protocol v1</div>
+          </article>
+          <article class="card">
+            <h3>MuJoCo keeps the mechanics</h3>
+            <p>It answers with positions, speeds and forces, and the hook's offset from the boom's head. A raise that meets its limit is held by a brake valve, up to 1.5 times the limit, an estimate. The actuators' gains are a choice for stability at 2 ms, not a hydraulic model.</p>
+            <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/docs/cosim.md">docs/cosim.md</a> · <code>ohm/mj_crane.py</code></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="board" aria-labelledby="board-h">
+      <div class="wrap">
+        <div class="kicker">// on the board · v0.3</div>
+        <h2 id="board-h">A controller on a real bus, against MuJoCo in real time.</h2>
+        <p class="intro">open-crank's reference controller, as firmware on a NUCLEO-G431KB, on a CAN bus at 250 kbit/s, against open-crank's acceptance runner paced at 10 ms, with this peer and its view on the same PC. The Tang Nano 20K and Level 2 were not in the loop.</p>
+        <div class="stats">
+          <div class="stat"><div class="value">101 / 101</div><div class="label">criteria passed, in all eight of open-crank's MuJoCo scenarios</div></div>
+          <div class="stat"><div class="value">0.247 ms</div><div class="label">the worst step's lateness at p99; the largest single delay was 2.560 ms, under the 10 ms limit</div></div>
+          <div class="stat"><div class="value">115.6 fps</div><div class="label">the slowest view, with lag under 10 ms at p99 (30 fps and 50 ms required)</div></div>
+          <div class="stat"><div class="value">0.25 %</div><div class="label">how close the board's limiter matched the oracle's, from the last sensors or the ones before, in every frame</div></div>
+        </div>
+        <p class="intro">The first series failed one criterion in four scenarios: the oracle compared the board's limiter with sensors the board had not read yet, which only happens on a real bus. The board was right; open-crank v1.1.1 fixed the oracle, and that series is kept as evidence. The physics also showed what the kinematic crane could not: a swinging load hides about 2 % from a limiter that reads the luffing cylinder.</p>
+      </div>
+    </section>
+
+    <section id="start" aria-labelledby="start-h">
+      <div class="wrap start">
+        <div>
+          <div class="kicker">// run it</div>
+          <h2 id="start-h">From clone to a crane in a minute.</h2>
+          <p>CPython 3.10 to 3.12; CI runs on Ubuntu 22.04 and 24.04. The installer builds everything in <code>~/.cache/open-crane</code>, in its own venv, with MuJoCo and every dependency pinned by SHA-256, without sudo, and prints the Python to use.</p>
+          <ul class="checklist">
+            <li>Drive the crane, or press P for the pick-and-place demo.</li>
+            <li>Replay one of open-crank's crane traces in the puppet view.</li>
+            <li>With open-crank built, run its crane with MuJoCo as the peer, and watch it with <code>--state</code>.</li>
+          </ul>
+        </div>
+        <div class="code">
+          <div class="code-bar"><span>shell</span><button class="copy" type="button" data-copy="quickstart">copy</button></div>
+<pre id="quickstart"><span class="p">$ </span>git clone https://github.com/Open-Heavy-Machinery/open-crane.git
+<span class="p">$ </span>cd open-crane
+<span class="p">$ </span>PY=$(tools/install.sh)
+<span class="c"># drive it</span>
+<span class="p">$ </span>"$PY" drive_crane.py
+<span class="c"># open-crank's crane, from one of its traces</span>
+<span class="p">$ </span>"$PY" ohm_view.py --trace tests/data/movements_light.trace.csv.gz</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" aria-labelledby="roadmap-h">
+      <div class="wrap">
+        <div class="kicker">// direction</div>
+        <h2 id="roadmap-h">From a view to physics on the bus.</h2>
+        <p class="intro">No dates. The full plan with exit criteria is in <a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.3.0/ROADMAP.md">ROADMAP.md</a>.</p>
+        <ol class="timeline">
+          <li class="done">
+            <div class="tl-head"><span class="tl-ver">v0.1</span><span class="tl-title">The puppet view</span><span class="chip now">done</span></div>
+            <p>open-crank's crane, posed in MuJoCo from the bus or from a trace, with nothing in the loop changed.</p>
+            <ul class="pending">
+              <li class="done">replay, live on <code>vcan</code> and the stale flag checked in CI; passive: no frame sent</li>
+              <li class="done">on the two-board bench with the Tang Nano 20K, lag under 29 ms at p99</li>
+              <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crane/releases/tag/v0.1.0">v0.1.0</a></li>
+            </ul>
+          </li>
+          <li class="done">
+            <div class="tl-head"><span class="tl-ver">v0.2</span><span class="tl-title">Lockstep in SIL</span><span class="chip now">done</span></div>
+            <p>open-crank's crane in MuJoCo, in lockstep with its bench, with open-crank v1.1 and open-tick v0.6.</p>
+            <ul class="pending">
+              <li class="done">a model shaped like open-crank's crane, the peer and the state view</li>
+              <li class="done">loads, sway and real-time factor measured against tolerances written first; determinism across machines recorded</li>
+              <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crane/releases/tag/v0.2.0">v0.2.0</a></li>
+            </ul>
+          </li>
+          <li class="done">
+            <div class="tl-head"><span class="tl-ver">v0.3</span><span class="tl-title">The board against MuJoCo in real time</span><span class="chip now">done</span></div>
+            <p>open-crank's Level 1 controller board on a real CAN bus against this peer, at the bench's 10 ms step.</p>
+            <ul class="pending">
+              <li class="done">101 of 101 criteria; every step's lateness and the view's frame rate within their limits</li>
+              <li class="done">the evidence, every file with its md5</li>
+              <li class="done">released as <a href="https://github.com/Open-Heavy-Machinery/open-crane/releases/tag/v0.3.0">v0.3.0</a></li>
+            </ul>
+          </li>
+          <li>
+            <div class="tl-head"><span class="tl-ver">v0.4</span><span class="tl-title">The LTM 1400-6.1's published specifications</span><span class="chip">planned</span></div>
+            <p>This repository's own crane brought to the published specifications, figures read and cited. Its design is still to come.</p>
+          </li>
+        </ol>
+        <p class="backlog"><strong>Not yet decided</strong> <em>(planned)</em>: MuJoCo with Level 2, where open-tick's hard loop steps every 1 ms and v0.3's worst delay was 2.9 ms, so the crane cannot simply run in lockstep there; it needs a design of its own. Deferred, not dropped: the carrier on its outriggers with contact and tipping.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="scope-h">
+      <div class="wrap">
+        <div class="kicker">// scope</div>
+        <h2 id="scope-h">Honest about what it is.</h2>
+        <div class="scope">
+          <div class="card yes">
+            <h3>It is</h3>
+            <ul>
+              <li><strong>A crane in a physics engine</strong>, and a peer for open-crank's crane through its load port.</li>
+              <li><strong>Deterministic in lockstep</strong>: it reads no clock, and one run's states were identical on every machine measured.</li>
+              <li><strong>Measured on a board</strong>, with the evidence in the repository.</li>
+              <li><strong>The first machine in a 3D engine</strong>, in a project of its own.</li>
+            </ul>
+          </div>
+          <div class="card no">
+            <h3>It is not</h3>
+            <ul>
+              <li><strong>A replica of a real crane.</strong> No logos; most numbers are estimates.</li>
+              <li><strong>A hydraulic model.</strong> The pump and the valves are open-crank's; here the boom is rigid and the carrier fixed.</li>
+              <li><strong>In Level 2's loop</strong>, yet: that needs its own design.</li>
+              <li><strong>Certified</strong>, or ever to be connected to real machinery.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Open Heavy Machinery · open-crane · <a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/main/LICENSE">Apache-2.0</a></span>
+      <span><a href="https://open-heavy-machinery.github.io/open-rig/">Viewer</a> · <a href="https://open-heavy-machinery.github.io/open-wiki/">Wiki</a> · <a href="https://github.com/Open-Heavy-Machinery">github.com/Open-Heavy-Machinery</a></span>
+      <p class="disclaimer">Tools for practice, development and regression testing: not certified, and never to be connected to real machinery. Not affiliated with Liebherr; the LTM designations name the class of crane being modelled.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.querySelector(".copy");
+      if (!btn || !navigator.clipboard) return;
+      btn.addEventListener("click", function () {
+        var pre = document.getElementById(btn.getAttribute("data-copy"));
+        var text = pre.innerText.split("\n").filter(function (l) { return l.indexOf("#") !== 0; })
+          .map(function (l) { return l.replace(/^\$ /, ""); }).join("\n");
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = "copied";
+          setTimeout(function () { btn.textContent = "copy"; }, 1500);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

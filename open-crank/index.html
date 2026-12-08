@@ -53,7 +53,7 @@
     <div class="org">
       <div class="wrap">
         <p>Open tools to practise and develop embedded control for machines you cannot keep at home, starting with heavy machinery.</p>
-        <p class="projects">Projects: <a href="../open-tick/">open-tick</a> · <a href="./" aria-current="page">open-crank</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a> · <span class="soon">open-robots (planned)</span></p>
+        <p class="projects">Projects: <a href="../open-tick/">open-tick</a> · <a href="./" aria-current="page">open-crank</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a> · <a href="../open-crane/">open-crane</a> · <span class="soon">open-robots (planned)</span></p>
       </div>
     </div>
 
@@ -140,7 +140,7 @@
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h13"/></svg></div>
             <h3>Scenarios are data</h3>
-            <p>Start, hoist, lose the bus, delay and corrupt its frames, overspeed, a fault reported by the engine: fifteen plain CSV files, shared by the tests, the headless runner, the SIL and the board. Level 2 has seven more, the two-engine machines nine and the vessel nine, each machine in its own folder. Each has acceptance criteria written in bus terms. A typo in a signal name fails loudly instead of running a different test.</p>
+            <p>Start, hoist, lose the bus, delay and corrupt its frames, overspeed, a fault reported by the engine: fifteen plain CSV files, shared by the tests, the headless runner, the SIL and the board. Level 2 has thirteen more (eleven for one engine, two for the crane), the two-engine machines nine, the vessel nine, the power plant seven, the crane seven and the crane in MuJoCo eight, each machine in its own folder. Each has acceptance criteria written in bus terms. A typo in a signal name fails loudly instead of running a different test.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/scenarios">scenarios/</a></div>
           </article>
           <article class="card">
@@ -176,7 +176,7 @@
           <article class="card">
             <div class="ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h8M8 21V9l12-5M8 9l4 4M20 4v8"/></svg></div>
             <h3>A crane in a physics engine</h3>
-            <p><code>crane_mj</code> is the crane with its joints in <a href="https://github.com/Open-Heavy-Machinery/open-crane">open-crane</a>'s MuJoCo model, shaped like open-crank's own so the controller's load moment limiter reads it as calibrated. Each 10 ms step the bench sends a speed target and a force limit per movement and gets back positions, speeds, forces and the hook's sway, over <a href="../open-tick/">open-tick</a>'s lockstep link. The pump, the flow sharing, relief and the torque on the engine stay in C. Its eight scenarios run twice in CI, byte for byte. With the reference controller on a board, against MuJoCo in real time, they passed 101 of 101 criteria, each step at most 2.6 ms late. The physics showed what the kinematic crane could not: a swinging load hides about 2 % from a limiter that reads the luffing cylinder.</p>
+            <p><code>crane_mj</code> is the crane with its joints in <a href="../open-crane/">open-crane</a>'s MuJoCo model, shaped like open-crank's own so the controller's load moment limiter reads it as calibrated. Each 10 ms step the bench sends a speed target and a force limit per movement and gets back positions, speeds, forces and the hook's sway, over <a href="../open-tick/">open-tick</a>'s lockstep link. The pump, the flow sharing, relief and the torque on the engine stay in C. Its eight scenarios run twice in CI, byte for byte. With the reference controller on a board, against MuJoCo in real time, they passed 101 of 101 criteria, each step at most 2.6 ms late. The physics showed what the kinematic crane could not: a swinging load hides about 2 % from a limiter that reads the luffing cylinder.</p>
             <div class="where"><a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/scenarios/crane_mj">scenarios/crane_mj</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/acceptance.md#the-crane-with-mujoco-v11">acceptance</a> · <a href="https://github.com/Open-Heavy-Machinery/open-crane/tree/v0.3.0/docs/measurements/2026-12-08-board-cosim">board evidence</a></div>
           </article>
         </div>
