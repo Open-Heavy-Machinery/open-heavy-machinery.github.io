@@ -37,6 +37,10 @@ Every number on the site comes from a project's code or CI: the hoist chart from
 
 The mission, the project list, their statuses and their roadmaps must agree with each project's README and ROADMAP and with the organisation profile ([`.github`](https://github.com/Open-Heavy-Machinery/.github)). Change them together. Anything that does not exist yet is marked *planned*.
 
+## Contributing
+
+The checks before a pull request (this repository has no CI) and the rules of the site: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 Apache-2.0.
