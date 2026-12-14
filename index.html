@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Open Heavy Machinery: open-tick v0.6.0, open-crank v1.3.0, open-rig v0.5 and open-crane v0.4.0, machines that answer back">
+  <meta property="og:image:alt" content="Open Heavy Machinery: open-tick v0.6.0, open-crank v1.3.0, open-rig v0.5 and open-crane v0.4.1, machines that answer back">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="assets/site.css">
@@ -42,6 +42,7 @@
         <a href="#projects">Projects</a>
         <a href="#fit">How it fits</a>
         <a href="#roadmap">Roadmap</a>
+        <a href="https://open-heavy-machinery.github.io/open-wiki/demos/">Demos</a>
         <a class="viewer" href="https://open-heavy-machinery.github.io/open-rig/">Viewer</a>
         <a class="wiki" href="https://open-heavy-machinery.github.io/open-wiki/">Wiki</a>
         <a class="gh" href="https://github.com/Open-Heavy-Machinery">GitHub</a>
@@ -67,6 +68,7 @@
           </p>
           <div class="cta">
             <a class="btn primary" href="#projects">Meet the projects</a>
+            <a class="btn" href="https://open-heavy-machinery.github.io/open-wiki/demos/">Try the demos</a>
             <a class="btn" href="#story">How it started</a>
           </div>
           <ul class="facts" aria-label="Key facts">
@@ -82,7 +84,7 @@
             <li><a class="name" href="open-tick/">open-tick</a><span class="ver">v0.6.0</span><span class="state">● done</span><span class="what">One clock, scenarios as data, traces, CAN / CAN FD bridges with transport faults, frame logs, an oracle that grades by frames, a Tang Nano 20K bridge that puts a machine on your microcontroller's pins, machines described as YAML profiles, compiled to C, and a lockstep link to a physics engine it does not write, running as a peer process. The core every project runs on.</span></li>
             <li><a class="name" href="open-crank/">open-crank</a><span class="ver">v1.3.0</span><span class="state">● done</span><span class="what">A heavy-duty diesel that answers back: over J1939 to your machine controller, and on the pins to your own engine ECU. Plant, hydraulic load, two engines on one machine that find each other by J1939 address claiming, a marine two-stroke on its propeller, a ship's electrical plant with your power management system, your machine controller governing your engine ECU, a two-engine crane whose four movements share one pump, and the faults to test against. From 1.0.0 an embedded control API kept under semantic versioning; from 1.1.0 the crane's mechanics computed by MuJoCo, a physics engine it does not write, in lockstep behind the load port. Runs on open-tick.</span></li>
             <li><a class="name" href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a><span class="ver">v0.5</span><span class="state">● done</span><span class="what">A static browser viewer for open-tick traces: one trace, or two on the same time axis, with the oracle's verdicts drawn over them and the bus beside them, every frame decoded with a DBC, J1939 included. Its cluster strip shows what the cab's instruments would show, read from the bus, and a play head replays the run. It draws the machine too, as a chain of joints read from the trace. <a href="https://open-heavy-machinery.github.io/open-rig/">Open it in your browser</a>; nothing is uploaded.</span></li>
-            <li><a class="name" href="open-crane/">open-crane</a><span class="ver">v0.4.0</span><span class="state">● done</span><span class="what">A mobile crane in MuJoCo, a physics engine the family does not write. It shows open-crank's crane moving, live from the bus or from a trace, and computes that crane's mechanics as a peer in lockstep with open-crank's bench, the hydraulics and the controller staying open-crank's. A controller on a board has run against it in real time, and a cab in your browser operates it through the bus. Drive its own crane too, with the keyboard.</span></li>
+            <li><a class="name" href="open-crane/">open-crane</a><span class="ver">v0.4.1</span><span class="state">● done</span><span class="what">A mobile crane in MuJoCo, a physics engine the family does not write. It shows open-crank's crane moving, live from the bus or from a trace, and computes that crane's mechanics as a peer in lockstep with open-crank's bench, the hydraulics and the controller staying open-crank's. A controller on a board has run against it in real time, and a cab in your browser operates it through the bus. Drive its own crane too, with the keyboard.</span></li>
             <li><span class="name">open-robots</span><span class="ver">—</span><span class="state planned">○ future, after open-crank</span><span class="what">DC motors, encoders and IMUs for robot firmware, on open-tick, with no J1939.</span></li>
           </ul>
           <figcaption class="term-foot" id="board-caption">When open-tick was extracted from open-crank, all six of open-crank's scenarios kept byte-identical traces, checked in CI on <a href="https://github.com/Open-Heavy-Machinery/open-crank/pull/1">open-crank#1</a>.</figcaption>
@@ -159,7 +161,7 @@
             <div class="links"><a class="main" href="open-crank/">open-crank</a><a href="https://github.com/Open-Heavy-Machinery/open-crank">GitHub</a></div>
           </article>
           <article class="project">
-            <div class="top"><span class="pname">open-crane</span><span class="chip now">v0.4.0 done</span></div>
+            <div class="top"><span class="pname">open-crane</span><span class="chip now">v0.4.1 done</span></div>
             <h3>The crane, in a physics engine.</h3>
             <p>A mobile crane in MuJoCo that shows open-crank's crane, and then moves it with real physics.</p>
             <ul>
@@ -193,7 +195,7 @@
       <div class="wrap">
         <div class="kicker">// how it fits</div>
         <h2 id="fit-h">Your microcontroller cannot see the machine. It sees signals.</h2>
-        <p class="intro">Applications bring the physics and the protocol. open-tick keeps time, plays scenarios and carries the signals to your board through a bridge. Today that is a CAN bus, or the pins themselves. You can look at what a run did, its traces, its verdicts and its bus, in <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a>, in your browser. The <a href="https://open-heavy-machinery.github.io/open-wiki/">wiki</a> explains the whole system, the ideas behind it and how it was built.</p>
+        <p class="intro">Applications bring the physics and the protocol. open-tick keeps time, plays scenarios and carries the signals to your board through a bridge. Today that is a CAN bus, or the pins themselves. You can look at what a run did, its traces, its verdicts and its bus, in <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a>, in your browser. The <a href="https://open-heavy-machinery.github.io/open-wiki/">wiki</a> explains the whole system, the ideas behind it and how it was built: its <a href="https://open-heavy-machinery.github.io/open-wiki/walkthrough.html">walkthrough</a> takes each piece in the order the problems were met, and its <a href="https://open-heavy-machinery.github.io/open-wiki/demos/">demos</a> go from your browser to a board, step by step. Each repository says what it takes from the others under "How it fits": <a href="https://github.com/Open-Heavy-Machinery/open-tick#how-it-fits">open-tick</a>, <a href="https://github.com/Open-Heavy-Machinery/open-crank#how-it-fits">open-crank</a>, <a href="https://github.com/Open-Heavy-Machinery/open-rig#how-it-fits">open-rig</a> and <a href="https://github.com/Open-Heavy-Machinery/open-crane#how-it-fits">open-crane</a>. The C API is documented from the headers by Doxygen: <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/docs/api/mainpage.md">open-tick's core</a> and <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/api.md#the-reference">open-crank's embedded control API</a>; CI builds the reference on every change, and a published copy per release is planned.</p>
         <div class="arch stacked">
           <p class="scroll-hint">Swipe the diagram sideways to see all of it.</p>
           <figure class="diagram">
@@ -362,7 +364,7 @@
   <footer>
     <div class="wrap">
       <span>Open Heavy Machinery · <a href="https://github.com/Open-Heavy-Machinery/open-heavy-machinery.github.io/blob/main/LICENSE">Apache-2.0</a></span>
-      <span><a href="assets/logo/">Logo and colours</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">Viewer</a> · <a href="https://open-heavy-machinery.github.io/open-wiki/">Wiki</a> · <a href="https://github.com/Open-Heavy-Machinery">github.com/Open-Heavy-Machinery</a></span>
+      <span><a href="assets/logo/">Logo and colours</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">Viewer</a> · <a href="https://open-heavy-machinery.github.io/open-wiki/">Wiki</a> · <a href="https://open-heavy-machinery.github.io/open-wiki/demos/">Demos</a> · <a href="https://github.com/Open-Heavy-Machinery">github.com/Open-Heavy-Machinery</a></span>
       <p class="disclaimer">Tools for practice, development and regression testing: not certified, and never to be connected to real machinery. Not affiliated with Liebherr, MAN Energy Solutions or Mitsui E&amp;S; engine designations are used nominatively to identify the class of engine being modelled. SAE J1939 is a paywalled standard; no specification text is redistributed.</p>
     </div>
   </footer>

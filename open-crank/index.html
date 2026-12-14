@@ -351,7 +351,8 @@
           <ul class="checklist">
             <li>Run every scenario headless and get a CSV trace.</li>
             <li>Put the simulated machine on a <code>vcan</code> bus and watch it with <code>candump</code>.</li>
-            <li>Bring your own controller: the <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/bus-interface.md">bus contract</a> fits on one page.</li>
+            <li>Bring your own controller: the <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/bus-interface.md">bus contract</a> fits on one page, and the <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/api.md#the-reference">embedded control API</a> is documented from its headers.</li>
+            <li>Every demo, from your browser to a board, with what you will see and how long it takes: <a href="https://open-heavy-machinery.github.io/open-wiki/demos/">the wiki's demos</a>.</li>
           </ul>
         </div>
         <div class="code">
@@ -385,6 +386,7 @@
             <li>Two engines: <code>tools/board/bench.sh --machine twin</code> runs the controller with address claiming against <code>twin</code>. On the reference bench (2026-12-03), every scenario of <code>twin</code> and of its two conflict machines passed every criterion (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-03-claim-board">the runs</a>).</li>
             <li>The vessel: <code>tools/board/bench.sh --machine vessel</code> runs the reference propulsion controller against <code>vessel</code>. On the reference bench (2026-12-04), nine of nine scenarios and 42 of 42 criteria passed, with no late steps (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-04-vessel-board">the runs</a>).</li>
             <li>The power plant: <code>tools/board/bench.sh --machine power</code> runs the reference power management system against <code>power</code> and measures the bus load. On the reference bench (2026-12-05), seven of seven scenarios and 62 of 62 criteria passed, with no late steps, at 36.9 % of 250 kbit/s (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-05-power-board">the runs</a>).</li>
+            <li>The same bench as a demo, with what you will see: <a href="https://open-heavy-machinery.github.io/open-wiki/demos/#4-the-controller-on-a-real-board">the wiki's rung 4</a>.</li>
           </ul>
         </div>
         <div class="code">
@@ -410,6 +412,7 @@
             <li><strong>On the pins:</strong> the Level 1 bench above, plus a Sipeed Tang Nano 20K running <a href="../open-tick/">open-tick</a>'s bridge, wired to the NUCLEO-G431KB as in <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/platforms/stm32g4/WIRING-L2.md">WIRING-L2.md</a>: crank, cam, six injectors and ground, nine jumper wires with a series resistor each.</li>
             <li>Three scripts check the bench in order: every wire on its own; the reference ECU at 200, 750, 1500 and 2400 rpm, where every injection must start within 0.5° of 10° before its TDC; then every scenario in a closed loop, the plant on the PC one step per millisecond, the ECU on the board.</li>
             <li>To put your own ECU there, flash your firmware instead of <code>oc-stm32g4-ecu</code>, with the same pins and the same CAN bus, and run <code>hilrun.py --no-flash</code>. To put your own machine controller on the bus as well, run it on <code>can0</code> instead of <code>hilrun.py --mc</code>'s reference one (v0.8).</li>
+            <li>The same bench as a demo, with what you will see: <a href="https://open-heavy-machinery.github.io/open-wiki/demos/#5-your-firmware-as-the-engines-own-ecu">the wiki's rung 5</a>.</li>
           </ul>
           <p>On the reference bench (2026-11-28), every scenario the board can play passed every criterion, 29 of 29, and the start of injection landed within 0.0264° at p99 and 0.0301° at most, against a budget of 0.1° and 0.5° (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-11-28-hil">the runs</a>). Known limits: no analog sensors yet; the plant applies an injection about 30 ms after it happened, so mean-speed control is faithful and per-cylinder dynamics are not; the lost tooth runs in memory only (<a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v0.4.0">all of them</a>).</p>
         </div>
