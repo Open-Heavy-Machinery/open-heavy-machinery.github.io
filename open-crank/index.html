@@ -386,17 +386,15 @@
             <li>Two engines: <code>tools/board/bench.sh --machine twin</code> runs the controller with address claiming against <code>twin</code>. On the reference bench (2026-12-03), every scenario of <code>twin</code> and of its two conflict machines passed every criterion (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-03-claim-board">the runs</a>).</li>
             <li>The vessel: <code>tools/board/bench.sh --machine vessel</code> runs the reference propulsion controller against <code>vessel</code>. On the reference bench (2026-12-04), nine of nine scenarios and 42 of 42 criteria passed, with no late steps (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-04-vessel-board">the runs</a>).</li>
             <li>The power plant: <code>tools/board/bench.sh --machine power</code> runs the reference power management system against <code>power</code> and measures the bus load. On the reference bench (2026-12-05), seven of seven scenarios and 62 of 62 criteria passed, with no late steps, at 36.9 % of 250 kbit/s (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-12-05-power-board">the runs</a>).</li>
-            <li>The same bench as a demo, with what you will see: <a href="https://open-heavy-machinery.github.io/open-wiki/demos/#4-the-controller-on-a-real-board">the wiki's rung 4</a>.</li>
           </ul>
         </div>
         <div class="code">
-          <div class="code-bar"><span>shell</span><button class="copy" type="button" data-copy="bench">copy</button></div>
-<pre id="bench"><span class="c"># checks the PC and installs what is missing (it asks first)</span>
-<span class="p">$ </span>tools/board/setup.sh
-<span class="p">$ </span>sudo slcand -o -c -s5 /dev/serial/by-id/&lt;your-adapter&gt; can0
-<span class="p">$ </span>sudo ip link set can0 up
-<span class="c"># about 2.5 minutes, then report.md</span>
-<span class="p">$ </span>tools/board/bench.sh</pre>
+          <div class="code-bar"><span>how to run it</span></div>
+          <div class="howto">
+            <p>The procedure lives in one place, the wiki's demos: the parts and the wiring, the commands from a clean clone, how long each step takes and what you will see.</p>
+            <p class="cta"><a class="btn primary" href="https://open-heavy-machinery.github.io/open-wiki/demos/#4-the-controller-on-a-real-board">Rung 4: the controller on a real board</a></p>
+            <p>The details of every script, and the firmware builds, are in <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/platforms/stm32g4/README.md#the-bench-check">the board's README</a>.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -412,30 +410,15 @@
             <li><strong>On the pins:</strong> the Level 1 bench above, plus a Sipeed Tang Nano 20K running <a href="../open-tick/">open-tick</a>'s bridge, wired to the NUCLEO-G431KB as in <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/platforms/stm32g4/WIRING-L2.md">WIRING-L2.md</a>: crank, cam, six injectors and ground, nine jumper wires with a series resistor each.</li>
             <li>Three scripts check the bench in order: every wire on its own; the reference ECU at 200, 750, 1500 and 2400 rpm, where every injection must start within 0.5° of 10° before its TDC; then every scenario in a closed loop, the plant on the PC one step per millisecond, the ECU on the board.</li>
             <li>To put your own ECU there, flash your firmware instead of <code>oc-stm32g4-ecu</code>, with the same pins and the same CAN bus, and run <code>hilrun.py --no-flash</code>. To put your own machine controller on the bus as well, run it on <code>can0</code> instead of <code>hilrun.py --mc</code>'s reference one (v0.8).</li>
-            <li>The same bench as a demo, with what you will see: <a href="https://open-heavy-machinery.github.io/open-wiki/demos/#5-your-firmware-as-the-engines-own-ecu">the wiki's rung 5</a>.</li>
           </ul>
           <p>On the reference bench (2026-11-28), every scenario the board can play passed every criterion, 29 of 29, and the start of injection landed within 0.0264° at p99 and 0.0301° at most, against a budget of 0.1° and 0.5° (<a href="https://github.com/Open-Heavy-Machinery/open-crank/tree/main/docs/measurements/2026-11-28-hil">the runs</a>). Known limits: no analog sensors yet; the plant applies an injection about 30 ms after it happened, so mean-speed control is faithful and per-cylinder dynamics are not; the lost tooth runs in memory only (<a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v0.4.0">all of them</a>).</p>
         </div>
-        <div>
-          <div class="code">
-            <div class="code-bar"><span>in memory</span><button class="copy" type="button" data-copy="l2mem">copy</button></div>
-<pre id="l2mem"><span class="p">$ </span>./build/open-crank-l2-run scenarios/l2/hold_1500.csv
-<span class="c"># where every injection landed, against where it was commanded</span>
-<span class="p">$ </span>./build/open-crank-l2-run scenarios/l2/hoist_step.csv --trace hoist_l2.csv --jitter hoist_l2.jitter.csv</pre>
-          </div>
-          <div class="code" style="margin-top: 1rem">
-            <div class="code-bar"><span>on the pins</span><button class="copy" type="button" data-copy="l2pins">copy</button></div>
-<pre id="l2pins"><span class="c"># the FPGA tools, into ~/.cache, no sudo; then the bridge's bitstream</span>
-<span class="p">$ </span>eval "$(external/open-tick/tools/fpga_toolchain.sh)"
-<span class="p">$ </span>external/open-tick/gateware/tang_nano_20k/build.sh
-<span class="p">$ </span>cmake --build build --target otk-hard-probe open-crank-ecu-check open-crank-hil
-<span class="p">$ </span>B=external/open-tick/build-gateware/bridge.fs
-<span class="c"># every wire, about 15 s</span>
-<span class="p">$ </span>tools/board/wirecheck.py --probe build/open-tick/otk-hard-probe --bitstream $B
-<span class="c"># the ECU at fixed speeds, about 4 min</span>
-<span class="p">$ </span>tools/board/ecucheck.py --check build/open-crank-ecu-check --bitstream $B
-<span class="c"># the closed loop, about 4 min</span>
-<span class="p">$ </span>tools/board/hilrun.py --hil build/open-crank-hil --bitstream $B</pre>
+        <div class="code">
+          <div class="code-bar"><span>how to run it</span></div>
+          <div class="howto">
+            <p>In memory first, with no hardware, then on the pins: the parts, the wiring, the three checks in order, how long each takes and what you will see, in the wiki's demos.</p>
+            <p class="cta"><a class="btn primary" href="https://open-heavy-machinery.github.io/open-wiki/demos/#5-your-firmware-as-the-engines-own-ecu">Rung 5: your firmware as the engine's own ECU</a></p>
+            <p>The pins are in <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/platforms/stm32g4/WIRING-L2.md">WIRING-L2.md</a>, and every script in <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/acceptance.md#on-the-board-in-a-closed-loop">the acceptance guide</a>.</p>
           </div>
         </div>
       </div>
