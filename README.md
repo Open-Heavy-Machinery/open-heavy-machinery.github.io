@@ -35,6 +35,8 @@ The SVGs in `assets/logo/` are the source. `tools/logo/render.sh` renders the PN
 
 Every number on the site comes from a project's code or CI: the hoist chart from `open-crank-run scenarios/hoist_step.csv`, the flywheel chart from `otk-flywheel examples/flywheel/step.csv`, the trace comparison from open-crank#1's CI. When a project changes, regenerate the number or remove it.
 
+Every link that stays inside the organisation is checked in CI, on every pull request, on every push and daily: the file or directory, the tag, the page and the anchor (`.github/workflows/links.yml`, with the organisation's [`tools/check_links.py`](https://github.com/Open-Heavy-Machinery/.github/blob/main/tools/check_links.py)). To run it here: `python3 <a clone of .github>/tools/check_links.py --self open-heavy-machinery.github.io=. $(git ls-files '*.html' '*.md')`.
+
 The mission, the project list, their statuses and their roadmaps must agree with each project's README and ROADMAP and with the organisation profile ([`.github`](https://github.com/Open-Heavy-Machinery/.github)). Change them together. Anything that does not exist yet is marked *planned*.
 
 ## Contributing
