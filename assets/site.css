@@ -284,6 +284,10 @@ td:last-child, th:last-child { text-align: left; }
 .code pre { margin: 0; padding: 1.1rem 1.2rem; overflow-x: auto; font: 0.85rem/1.7 var(--mono); color: #c9d1d9; }
 .code .c { color: #6e7681; }
 .code .p { color: var(--accent); user-select: none; }
+.howto { padding: 1.1rem 1.2rem; }
+.howto p { margin: 0 0 1rem; }
+.howto p:last-child { margin-bottom: 0; }
+.howto .cta { margin-bottom: 1rem; }
 .copy {
   font: 0.75rem var(--mono); color: var(--muted); background: var(--surface);
   border: 1px solid var(--border); border-radius: 6px; padding: 0.25rem 0.55rem; cursor: pointer;
