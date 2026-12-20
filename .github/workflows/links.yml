@@ -1,0 +1,30 @@
+name: links
+
+# Every link of the site that stays inside the organisation resolves: the file, the
+# directory, the tag, the page and the anchor. The script is the organisation's
+# (Open-Heavy-Machinery/.github, tools/check_links.py), shared with the profile.
+# Daily as well: a link to another repository's main breaks when that repository
+# moves a file or a heading, not when the site changes (F-173).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    name: links resolve (every page)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Open-Heavy-Machinery/.github
+          path: .org-tools
+      - name: Every link of every page
+        run: python3 .org-tools/tools/check_links.py --self open-heavy-machinery.github.io=. $(git ls-files '*.html' '*.md')
