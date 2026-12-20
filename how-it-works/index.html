@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>How it works, step by step · Open Heavy Machinery</title>
+  <meta name="description" content="Open Heavy Machinery from zero, in nine steps with a picture each: why heavy machines run on small computers, why their code is hard to test, and how a simulated crane and engine on a PC let you test real firmware over a real CAN bus.">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://open-heavy-machinery.github.io/how-it-works/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1117'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f0883e' stroke-width='3'/%3E%3Ccircle cx='16' cy='9.5' r='3' fill='%23f0883e'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%23f0883e'/%3E%3C/svg%3E">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Open Heavy Machinery">
+  <meta property="og:url" content="https://open-heavy-machinery.github.io/how-it-works/">
+  <meta property="og:title" content="How Open Heavy Machinery works, step by step">
+  <meta property="og:description" content="Practise programming the computers inside heavy machines, without the machine: a crane and its diesel engine, simulated on your PC, talking to your code over a real CAN bus.">
+  <meta property="og:image" content="https://open-heavy-machinery.github.io/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="hiw.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="Open Heavy Machinery, home">
+        <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="11" fill="none" stroke="#f0883e" stroke-width="3"/>
+          <line x1="16" y1="16" x2="16" y2="8.5" stroke="#f0883e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="16" cy="8.5" r="3.2" fill="#f0883e"/>
+          <circle cx="16" cy="16" r="2.2" fill="#0d1117" stroke="#f0883e" stroke-width="2"/>
+        </svg>
+        Open Heavy Machinery
+      </a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="#steps">Step by step</a>
+        <a href="#picture">The whole picture</a>
+        <a href="#projects">Projects</a>
+        <a href="https://open-heavy-machinery.github.io/open-wiki/demos/">Demos</a>
+        <a class="viewer" href="https://open-heavy-machinery.github.io/open-rig/">Viewer</a>
+        <a class="wiki" href="https://open-heavy-machinery.github.io/open-wiki/">Wiki</a>
+        <a class="gh" href="https://github.com/Open-Heavy-Machinery">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="org">
+    <div class="wrap">
+      <p>Open tools to practise and develop embedded control for machines you cannot keep at home, starting with heavy machinery.</p>
+      <p class="projects">Projects: <a href="../open-tick/">open-tick</a> · <a href="../open-crank/">open-crank</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a> · <a href="../open-crane/">open-crane</a> · <span class="soon">open-robots (planned)</span></p>
+    </div>
+  </div>
+
+<main id="main" class="hiw">
+<div class="s-hero">
+  <div>
+    <h1>Practise programming the computers inside heavy machines, without the machine</h1>
+    <p class="s-lede">A crane and its diesel engine, simulated on your PC. Your code talks to them exactly as it would inside the real machine, over the same kind of cable and with the same messages.</p>
+  </div>
+  <div class="shot"><img src="../open-crane/img/demo.jpg" width="1280" height="720" alt="A yellow mobile crane lifting a blue container on slings, computed by the MuJoCo physics engine"></div>
+</div>
+
+<section class="step" id="steps">
+  <div>
+    <p class="num">1 · The machine</p>
+    <h2>Heavy machines are run by small computers</h2>
+    <p>A modern crane has several small computers inside, called microcontrollers. One runs the engine, one decides how the crane moves, one shows the operator's gauges.</p>
+    <p>They talk over one shared cable, the <b>CAN bus</b>, by sending short messages to each other many times a second. Trucks, tractors, buses and ships work the same way.</p>
+  </div>
+  <div><svg class="ill" viewBox="0 0 540 360" role="img" aria-label="A mobile crane drawn in line art, with three small computers inside joined by one cable, the CAN bus: the engine's computer, the crane's controller and the cab's gauges">
+<g transform="translate(50 218) scale(0.95)">
+  <line class="gl" x1="-40" y1="110" x2="470" y2="110"/>
+  <path class="la" d="M-24 80 H24 M300 80 H344"/>
+  <rect class="la" x="-30" y="104" width="16" height="6"/><line class="la" x1="-22" y1="80" x2="-22" y2="104"/>
+  <rect class="la" x="330" y="104" width="16" height="6"/><line class="la" x1="338" y1="80" x2="338" y2="104"/>
+  <rect class="la" x="0" y="62" width="300" height="22" rx="2"/>
+  <line class="lt" x1="0" y1="70" x2="250" y2="70"/>
+  <path class="la" d="M252 62 V24 H284 L300 44 V62 Z"/>
+  <path class="lt" d="M258 30 H281 L293 45 H258 Z"/>
+  <circle class="la" cx="40" cy="96" r="14"/><circle class="lt" cx="40" cy="96" r="6"/><circle class="la" cx="78" cy="96" r="14"/><circle class="lt" cx="78" cy="96" r="6"/><circle class="la" cx="150" cy="96" r="14"/><circle class="lt" cx="150" cy="96" r="6"/><circle class="la" cx="188" cy="96" r="14"/><circle class="lt" cx="188" cy="96" r="6"/><circle class="la" cx="226" cy="96" r="14"/><circle class="lt" cx="226" cy="96" r="6"/>
+  <path class="la" d="M180 50 L198 -4" style="stroke-width:5"/><path class="bgline" d="M180 50 L198 -4" />
+  <rect class="la" x="86" y="50" width="104" height="12" rx="2"/>
+  <rect class="la" x="62" y="26" width="44" height="28" rx="2"/>
+  <path class="lt" d="M66 32 H102 M66 38 H102 M66 44 H102"/>
+  <rect class="la" x="150" y="24" width="30" height="26" rx="3"/>
+  <rect class="lt" x="155" y="28" width="20" height="12" rx="1"/>
+  <g transform="translate(140 40) rotate(-38)"><rect class="la" x="0" y="-10" width="210" height="20" rx="2"/><rect class="la" x="200" y="-7.5" width="120" height="15" rx="2"/><rect class="la" x="310" y="-5" width="84" height="10" rx="2"/><line class="lt" x1="20" y1="-10" x2="20" y2="10"/><line class="lt" x1="190" y1="-10" x2="190" y2="10"/><circle class="la" cx="396" cy="0" r="7"/><circle class="lt" cx="396" cy="0" r="2.5"/><circle class="la" cx="0" cy="0" r="6"/></g>
+  <line class="lt" x1="449" y1="-202" x2="449" y2="28"/><line class="lt" x1="452" y1="-200" x2="452" y2="28"/>
+  <rect class="la" x="442" y="28" width="17" height="18" rx="3"/>
+  <path class="la" d="M450 46 v8 a6 6 0 1 1 -6 6"/>
+</g>
+<path class="wire" d="M98 287 H174 V275 M174 275 H210 V256"/>
+<rect class="cb" x="88.0" y="278.8" width="20" height="16" rx="3"/><rect class="co" x="164.0" y="267.4" width="20" height="16" rx="3"/><rect class="cb" x="200.1" y="248.4" width="20" height="16" rx="3"/>
+<text class="lbl" x="16" y="96">the engine's computer</text><line class="lead" x1="60" y1="102" x2="94" y2="279"/>
+<text class="lbl" x="16" y="136" style="fill:var(--accent)">the crane's controller: your code</text><line class="lead" x1="130" y1="142" x2="174" y2="267"/>
+<text class="lbl" x="16" y="176">the cab's gauges</text><line class="lead" x1="120" y1="172" x2="200" y2="252"/>
+<text class="sm" x="16" y="352" style="fill:var(--accent)">one shared cable joins them: the CAN bus</text>
+</svg></div>
+</section>
+
+<section class="step flip">
+  <div>
+    <p class="num">2 · The code</p>
+    <h2>Someone writes that code, and testing it is the hard part</h2>
+    <p>The program in the crane's controller turns "the operator pulled the lever" into "engine, run faster; pump, open". That program is called <b>firmware</b>.</p>
+    <p>A bug in it can drop a load. Yet almost nobody has a crane to try their code on, and nobody wants to test "what if the engine stops replying" on a real one.</p>
+  </div>
+  <div><svg class="ill" viewBox="0 0 520 300" role="img" aria-label="The operator pulls a lever; the controller's code turns it into a message to the engine: run at 1500 rpm">
+  <rect class="dark" x="40" y="200" width="70" height="16" rx="4"/>
+  <line x1="75" y1="204" x2="105" y2="120" stroke="var(--text)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="107" cy="114" r="13" fill="var(--text)"/>
+  <text class="lbl" x="34" y="250">the operator's lever</text>
+  <path class="wire" d="M120 208 H190"/>
+  <rect class="ic" x="190" y="178" width="90" height="60" rx="8"/>
+  <text x="235" y="214" text-anchor="middle" font-weight="700" fill="var(--bg)" font-size="14">your code</text>
+  <path class="wire" d="M280 208 H380"/>
+  <rect class="dark" x="380" y="168" width="110" height="80" rx="10"/>
+  <circle cx="412" cy="208" r="16" fill="var(--bg)"/><circle cx="458" cy="208" r="16" fill="var(--bg)"/>
+  <text class="lbl" x="400" y="276">the engine</text>
+  <rect class="bubble" x="246" y="62" width="200" height="56" rx="12"/>
+  <path d="M300 118 l-14 30 l34 -30z" fill="var(--surface)" stroke="var(--border)"/>
+  <text class="mono" x="346" y="88" text-anchor="middle">"run at 1500 rpm,</text>
+  <text class="mono" x="346" y="106" text-anchor="middle">open the pump 85 %"</text>
+</svg></div>
+</section>
+
+<section class="step">
+  <div>
+    <p class="num">3 · The idea</p>
+    <h2>So we simulate the machine, and keep the code real</h2>
+    <p>It is a <b>flight simulator, but for firmware</b>. A pilot's cockpit is real and the world outside is computed. Here your code is real, and the engine and the crane are computed on a PC.</p>
+    <p>The computed machine answers over the same cable with the same messages, so your code cannot tell the difference.</p>
+    <p class="aside">If you write software: it is a mock server, where the client is firmware and the server is a machine.</p>
+  </div>
+  <div><svg class="ill" viewBox="0 0 560 330" role="img" aria-label="Before and after: in the real machine your code sits inside a crane; with OHM the same code is wired to a PC that computes the crane">
+<text class="lbl" x="140" y="28" text-anchor="middle">The real machine</text>
+<text class="lbl" x="420" y="28" text-anchor="middle">With OHM</text>
+<line x1="282" y1="40" x2="282" y2="320" stroke="var(--border)" stroke-dasharray="6 6"/>
+<g transform="translate(35 165) scale(0.5)">
+  <line class="gl" x1="-40" y1="110" x2="470" y2="110"/>
+  <path class="la" d="M-24 80 H24 M300 80 H344"/>
+  <rect class="la" x="-30" y="104" width="16" height="6"/><line class="la" x1="-22" y1="80" x2="-22" y2="104"/>
+  <rect class="la" x="330" y="104" width="16" height="6"/><line class="la" x1="338" y1="80" x2="338" y2="104"/>
+  <rect class="la" x="0" y="62" width="300" height="22" rx="2"/>
+  <line class="lt" x1="0" y1="70" x2="250" y2="70"/>
+  <path class="la" d="M252 62 V24 H284 L300 44 V62 Z"/>
+  <path class="lt" d="M258 30 H281 L293 45 H258 Z"/>
+  <circle class="la" cx="40" cy="96" r="14"/><circle class="lt" cx="40" cy="96" r="6"/><circle class="la" cx="78" cy="96" r="14"/><circle class="lt" cx="78" cy="96" r="6"/><circle class="la" cx="150" cy="96" r="14"/><circle class="lt" cx="150" cy="96" r="6"/><circle class="la" cx="188" cy="96" r="14"/><circle class="lt" cx="188" cy="96" r="6"/><circle class="la" cx="226" cy="96" r="14"/><circle class="lt" cx="226" cy="96" r="6"/>
+  <path class="la" d="M180 50 L198 -4" style="stroke-width:5"/><path class="bgline" d="M180 50 L198 -4" />
+  <rect class="la" x="86" y="50" width="104" height="12" rx="2"/>
+  <rect class="la" x="62" y="26" width="44" height="28" rx="2"/>
+  <path class="lt" d="M66 32 H102 M66 38 H102 M66 44 H102"/>
+  <rect class="la" x="150" y="24" width="30" height="26" rx="3"/>
+  <rect class="lt" x="155" y="28" width="20" height="12" rx="1"/>
+  <g transform="translate(140 40) rotate(-38)"><rect class="la" x="0" y="-10" width="210" height="20" rx="2"/><rect class="la" x="200" y="-7.5" width="120" height="15" rx="2"/><rect class="la" x="310" y="-5" width="84" height="10" rx="2"/><line class="lt" x1="20" y1="-10" x2="20" y2="10"/><line class="lt" x1="190" y1="-10" x2="190" y2="10"/><circle class="la" cx="396" cy="0" r="7"/><circle class="lt" cx="396" cy="0" r="2.5"/><circle class="la" cx="0" cy="0" r="6"/></g>
+  <line class="lt" x1="449" y1="-202" x2="449" y2="28"/><line class="lt" x1="452" y1="-200" x2="452" y2="28"/>
+  <rect class="la" x="442" y="28" width="17" height="18" rx="3"/>
+  <path class="la" d="M450 46 v8 a6 6 0 1 1 -6 6"/>
+</g>
+<path class="wire" d="M103 197 V270 H80"/>
+<rect class="co" x="95.0" y="191.0" width="16" height="12" rx="3"/>
+<rect class="co" x="40" y="258" width="40" height="30" rx="5"/><text class="sm" x="60" y="310" text-anchor="middle">your code</text>
+<rect class="co" x="312" y="258" width="40" height="30" rx="5"/><text class="sm" x="332" y="310" text-anchor="middle">your code</text>
+<path class="wire" d="M352 273 H470 V214"/>
+<rect class="la" x="396" y="84" width="150" height="112" rx="6"/>
+<rect class="la" x="456" y="196" width="30" height="12"/><rect class="la" x="428" y="208" width="86" height="6" rx="2"/>
+<g transform="translate(404 92)"><svg width="134" height="96" viewBox="-40 -215 510 330"><g>
+  <line class="gl" x1="-40" y1="110" x2="470" y2="110"/>
+  <path class="la" d="M-24 80 H24 M300 80 H344"/>
+  <rect class="la" x="-30" y="104" width="16" height="6"/><line class="la" x1="-22" y1="80" x2="-22" y2="104"/>
+  <rect class="la" x="330" y="104" width="16" height="6"/><line class="la" x1="338" y1="80" x2="338" y2="104"/>
+  <rect class="la" x="0" y="62" width="300" height="22" rx="2"/>
+  <line class="lt" x1="0" y1="70" x2="250" y2="70"/>
+  <path class="la" d="M252 62 V24 H284 L300 44 V62 Z"/>
+  <path class="lt" d="M258 30 H281 L293 45 H258 Z"/>
+  <circle class="la" cx="40" cy="96" r="14"/><circle class="lt" cx="40" cy="96" r="6"/><circle class="la" cx="78" cy="96" r="14"/><circle class="lt" cx="78" cy="96" r="6"/><circle class="la" cx="150" cy="96" r="14"/><circle class="lt" cx="150" cy="96" r="6"/><circle class="la" cx="188" cy="96" r="14"/><circle class="lt" cx="188" cy="96" r="6"/><circle class="la" cx="226" cy="96" r="14"/><circle class="lt" cx="226" cy="96" r="6"/>
+  <path class="la" d="M180 50 L198 -4" style="stroke-width:5"/><path class="bgline" d="M180 50 L198 -4" />
+  <rect class="la" x="86" y="50" width="104" height="12" rx="2"/>
+  <rect class="la" x="62" y="26" width="44" height="28" rx="2"/>
+  <path class="lt" d="M66 32 H102 M66 38 H102 M66 44 H102"/>
+  <rect class="la" x="150" y="24" width="30" height="26" rx="3"/>
+  <rect class="lt" x="155" y="28" width="20" height="12" rx="1"/>
+  <g transform="translate(140 40) rotate(-38)"><rect class="la" x="0" y="-10" width="210" height="20" rx="2"/><rect class="la" x="200" y="-7.5" width="120" height="15" rx="2"/><rect class="la" x="310" y="-5" width="84" height="10" rx="2"/><line class="lt" x1="20" y1="-10" x2="20" y2="10"/><line class="lt" x1="190" y1="-10" x2="190" y2="10"/><circle class="la" cx="396" cy="0" r="7"/><circle class="lt" cx="396" cy="0" r="2.5"/><circle class="la" cx="0" cy="0" r="6"/></g>
+  <line class="lt" x1="449" y1="-202" x2="449" y2="28"/><line class="lt" x1="452" y1="-200" x2="452" y2="28"/>
+  <rect class="la" x="442" y="28" width="17" height="18" rx="3"/>
+  <path class="la" d="M450 46 v8 a6 6 0 1 1 -6 6"/>
+</g></svg></g>
+<text class="sm" x="471" y="74" text-anchor="middle">a PC computes the crane</text>
+<text class="sm" x="420" y="246" text-anchor="middle" style="fill:var(--accent)">same cable, same messages</text>
+</svg></div>
+</section>
+
+<section class="step flip">
+  <div>
+    <p class="num">4 · Drive it</p>
+    <h2>You can sit in the cab yourself</h2>
+    <p>A web page acts as the crane's cab: the levers, a hand throttle, the engine's gauges and the load limiter that stops the crane before it tips.</p>
+    <p>Every number on it is read from the messages on the bus, the way a real cab's gauges are. Push the boom too far and the controller's code steps in.</p>
+  </div>
+  <div class="shot"><img src="../open-crane/img/cab.jpg" width="1280" height="720" loading="lazy" alt="The virtual cab's page: two master switches on the sides, the load moment limiter's bar at 96.5 % with the pre-warning lamp lit, the crane's load and radius, and the engine's speed, coolant and oil pressure"></div>
+</section>
+
+<section class="step">
+  <div>
+    <p class="num">5 · The proof</p>
+    <h2>The messages are real, and you can watch them</h2>
+    <p>On a laptop the cable is a <b>virtual CAN bus built into Linux</b>, so no hardware is needed. The messages on it are real network frames.</p>
+    <p>A standard tool, <code>candump</code>, prints each one as it passes, the way <code>tcpdump</code> prints internet packets. It is the same tool, and the same lines, on a real cable.</p>
+  </div>
+  <div>
+    <pre class="term"><span class="c">$ candump -t a can0</span>
+(1797684197.348392)  can0  <span class="h">0CFF5127</span>   [8]  D0 07 7D D0 07 7D FF FE
+(1797684197.357832)  can0  <span class="h">0CFF2127</span>   [8]  00 FF FF FF FF FF FF FF
+(1797684197.358391)  can0  <span class="h">0CFF5127</span>   [8]  D0 07 7D D0 07 7D FF FE
+(1797684197.367823)  can0  <span class="h">0CFF2127</span>   [8]  00 FF FF FF FF FF FF FF</pre>
+    <p class="cap">Captured on 2026-12-19 from a real board's cable. Each line is one message: the time, the cable, an ID that says who sent it and what it is (…27 is the controller), and 8 bytes of data. Each one repeats every 10 ms. Four lines of <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/38f185d500d4280e30ff6e80a28fa8bc90cf6907/docs/measurements/2026-12-19-bus-off/bitrate/candump_excerpt.txt">open-crank's capture</a>; the test frames the PC sent in between are left out.</p>
+  </div>
+</section>
+
+
+<section class="full">
+  <p class="num">6 · Reading one exchange</p>
+  <h2>Every message says who sent it, what it is, and its numbers</h2>
+  <p>Two messages from a run of the hoist test, 4 s after the operator pulls the lever. Your code asks the engine for 1500 rpm. In the same 10 ms step the engine reports that it is at 1500 rpm, and who is in control. Both repeat every 10 ms.</p>
+  <div class="trace">
+    <div class="row">
+      <p class="hdr">t = 12.000 s · <b style="color:var(--accent)">from your code</b> to the engine · TSC1, "torque/speed control"</p>
+      <div class="bytes"><span><span class="f-pr">0C</span><span class="f-pgn">0000</span><span class="f-me">27</span></span><span class="sep">│</span><span><span class="f-x">F1</span> <span class="f-spd">E0 2E</span> <span class="f-x">FF FF FF FF 0F</span></span></div>
+      <ul class="notes">
+        <li><code class="f-pr">0C</code><span>priority 3: urgent, a control message</span></li>
+        <li><code class="f-pgn">00 00</code><span>message type TSC1, addressed to the engine (address 00)</span></li>
+        <li><code class="f-me">27</code><span>sent from address 27: the machine's controller, your code</span></li>
+        <li><code class="f-x">F1</code><span>mode: control the engine's speed</span></li>
+        <li><code class="f-spd">E0 2E</code><span>requested speed: read backwards, 0x2EE0 = 12000 × 0.125 = <b>1500 rpm</b></span></li>
+        <li><code class="f-x">… 0F</code><span>unused bytes, then a counter and a checksum</span></li>
+      </ul>
+    </div>
+    <div class="row">
+      <p class="hdr">t = 12.000 s · <b style="color:var(--blue)">from the engine</b> to everyone · EEC1, "electronic engine controller 1"</p>
+      <div class="bytes"><span><span class="f-pr">0C</span><span class="f-pgn">F004</span><span class="f-en">00</span></span><span class="sep">│</span><span><span class="f-x">FF</span> <span class="f-tq">A9 A9</span> <span class="f-spd">E0 2E</span> <span class="f-me">27</span> <span class="f-x">FF FF</span></span></div>
+      <ul class="notes">
+        <li><code class="f-pgn">F0 04</code><span>message type EEC1 (number 61444), broadcast to every node</span></li>
+        <li><code class="f-en">00</code><span>sent from address 00: the engine</span></li>
+        <li><code class="f-tq">A9 A9</code><span>torque asked and given: 0xA9 = 169 − 125 = <b>44 %</b> each</span></li>
+        <li><code class="f-spd">E0 2E</code><span>engine speed: <b>1500 rpm</b>, the speed your code asked for</span></li>
+        <li><code class="f-me">27</code><span>who is controlling the engine: address 27, your code</span></li>
+      </ul>
+    </div>
+  </div>
+  <p class="cap">Rows 4257 and 4262 of the frame log that <code>open-crank-run scenarios/hoist_step.csv --frames hoist_step.frames.csv</code> writes at open-crank <a href="https://github.com/Open-Heavy-Machinery/open-crank/releases/tag/v1.3.0">v1.3.0</a>, decoded with its <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/v1.3.0/open-crank.dbc">DBC file</a>. The same bytes travel on the virtual bus and on a real cable. Message names and scales are those of SAE J1939.</p>
+</section>
+<section class="step flip">
+  <div>
+    <p class="num">7 · The verdict</p>
+    <h2>A referee checks every message your code sends</h2>
+    <p>Each test is a short script: "at 8 s the operator pulls the hoist lever to 85 %". A referee, the <b>oracle</b>, reads what your code sends and checks rules such as "the pump is back to zero within 100 ms of releasing the lever".</p>
+    <p>You get PASS or FAIL for each rule, and you can replay the whole run in your browser.</p>
+  </div>
+  <div class="shot"><img src="img/hoist-in-open-rig.png" width="1100" height="1042" loading="lazy" alt="open-rig in the browser: an instrument cluster read from the bus, eight criteria all passed, and the engine's speed and the hoist pump over time"></div>
+</section>
+
+<section class="full">
+  <p class="num">8 · From laptop to chip</p>
+  <h2>Start on a laptop, finish on a real microcontroller</h2>
+  <p>The same code and the same tests run at every step. You go as far as your desk allows.</p>
+  <div class="ladder">
+    <div class="rung"><svg class="ill" viewBox="0 0 220 110" role="img" aria-label="A laptop"><rect class="screen" x="45" y="14" width="130" height="78" rx="6"/><rect class="dark" x="25" y="92" width="170" height="10" rx="4"/><rect class="ic" x="66" y="40" width="34" height="26" rx="4"/><path class="wire" d="M100 53 H150"/><text class="sm" x="152" y="57" style="font-size:11px">bus</text></svg><h3>On your laptop</h3><p>Your code runs as a program, on the virtual bus. Nothing to buy.</p></div>
+    <div class="rung"><svg class="ill" viewBox="0 0 220 110" role="img" aria-label="A microcontroller board wired to a laptop"><rect class="board" x="14" y="34" width="84" height="44" rx="4"/><rect class="ic" x="40" y="44" width="30" height="24" rx="3"/><path class="wire" d="M98 56 H140"/><rect class="screen" x="140" y="26" width="66" height="46" rx="4"/><rect class="dark" x="132" y="72" width="82" height="7" rx="3"/></svg><h3>On a real board</h3><p>The same code on a NUCLEO-G431KB microcontroller board, on real wires to the PC.</p></div>
+    <div class="rung"><svg class="ill" viewBox="0 0 220 110" role="img" aria-label="A board whose pins are driven by an FPGA"><rect class="board" x="10" y="34" width="70" height="44" rx="4"/><rect class="ic" x="30" y="44" width="30" height="24" rx="3"/><g stroke="var(--accent)" stroke-width="2"><line x1="80" y1="44" x2="110" y2="44"/><line x1="80" y1="56" x2="110" y2="56"/><line x1="80" y1="68" x2="110" y2="68"/></g><rect class="dark" x="110" y="36" width="44" height="40" rx="4"/><text x="132" y="61" text-anchor="middle" fill="var(--bg)" font-size="11" font-weight="700">FPGA</text><path class="wire" d="M154 56 H172"/><rect class="screen" x="172" y="34" width="40" height="34" rx="3"/></svg><h3>As the engine's own computer</h3><p>Your code fires the injectors. An FPGA plays the engine's sensors on the board's pins.</p></div>
+  </div>
+</section>
+
+<section class="full" id="picture">
+  <p class="num">9 · All together</p>
+  <h2>The whole picture</h2>
+  <p>Everything above in one diagram. Pick where your code runs, then click any box for what it does.</p>
+  <div class="modes" role="group" aria-label="Where your firmware runs">
+    <button id="m-sil" data-mode="sil" aria-pressed="true">On your laptop</button>
+    <button id="m-l1" data-mode="l1" aria-pressed="false">On a real board</button>
+    <button id="m-l2" data-mode="l2" aria-pressed="false">As the engine's own computer</button>
+  </div>
+  <div class="dia-grid">
+  <figure>
+  <svg id="dia" viewBox="0 0 1000 620" role="img" aria-label="Your firmware and a simulated machine are nodes on one CAN bus; an oracle listens to every frame and grades the firmware, and open-rig replays the run in a browser.">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker>
+  </defs>
+
+  <!-- the simulated machine -->
+  <rect class="grp" x="590" y="24" width="380" height="300" rx="14"/>
+  <text class="kb" x="610" y="50">The simulated machine, on the PC</text>
+
+  <g class="node" data-id="engine" tabindex="0" role="button">
+    <rect class="box" x="610" y="64" width="340" height="74" rx="10"/>
+    <text class="t" x="628" y="95" id="engine-t">Diesel engine + hydraulics</text>
+    <text class="s" x="628" y="120" id="engine-s">open-crank · answers in J1939</text>
+  </g>
+  <g class="node" data-id="crane" tabindex="0" role="button">
+    <rect class="box" x="610" y="148" width="340" height="74" rx="10"/>
+    <text class="t" x="628" y="179" id="crane-t">Crane physics in MuJoCo</text>
+    <text class="s" x="628" y="204" id="crane-s">open-crane · in lockstep, every 10 ms</text>
+  </g>
+  <g class="node" data-id="clock" tabindex="0" role="button">
+    <rect class="box" x="610" y="232" width="340" height="74" rx="10"/>
+    <text class="t" x="628" y="263">Clock, scenarios, faults</text>
+    <text class="s" x="628" y="288">open-tick · one simulated clock</text>
+  </g>
+
+  <!-- your firmware -->
+  <g class="node yours" data-id="fw" tabindex="0" role="button">
+    <rect class="box" x="30" y="84" width="300" height="180" rx="12"/>
+    <text class="k" x="52" y="116">You write this</text>
+    <text class="t" x="52" y="152" style="font-size:22px">Your firmware</text>
+    <text class="s" x="52" y="184" id="fw-r">the machine's controller</text>
+    <text class="s" x="52" y="208" id="fw-w">a Linux process, plain C</text>
+    <text class="m" x="52" y="242" id="fw-x">same source everywhere</text>
+  </g>
+
+  <!-- Level 2 only: the engine's pins through the FPGA -->
+  <g id="pins" class="hide">
+    <line class="ln" x1="330" y1="160" x2="408" y2="160" marker-start="url(#ar)"/>
+    <line class="ln" x1="512" y1="160" x2="590" y2="160"/>
+    <line class="ln" x1="330" y1="200" x2="408" y2="200"/>
+    <line class="ln" x1="512" y1="200" x2="590" y2="200" marker-end="url(#ar)"/>
+    <g class="node" data-id="fpga" tabindex="0" role="button">
+      <rect class="box" x="408" y="146" width="104" height="68" rx="8"/>
+      <text class="t" x="460" y="175" text-anchor="middle" style="font-size:15px">FPGA</text>
+      <text class="s" x="460" y="197" text-anchor="middle" style="font-size:13px">Tang Nano 20K</text>
+    </g>
+    <text class="m" x="460" y="134" text-anchor="middle">crank 60−2 + cam</text>
+    <text class="m" x="460" y="236" text-anchor="middle">6 injector pulses</text>
+  </g>
+
+  <!-- the bus -->
+  <line class="ln" x1="180" y1="264" x2="180" y2="378"/>
+  <line class="ln" x1="780" y1="324" x2="780" y2="378"/>
+  <g class="node" data-id="bus" tabindex="0" role="button">
+    <rect x="20" y="300" width="960" height="140" fill="transparent"/>
+    <text class="msg" x="480" y="334" text-anchor="middle" id="msg1">TSC1  "run at 1500 rpm"  →</text>
+    <text class="msg" x="480" y="360" text-anchor="middle" id="msg2">←  EEC1  "running at 1500 rpm"</text>
+    <line class="bus" x1="30" y1="384" x2="970" y2="384"/>
+    <text class="t" x="480" y="414" text-anchor="middle">CAN bus, speaking J1939</text>
+    <text class="m" x="480" y="436" text-anchor="middle" id="bus-s">vcan0 · a virtual CAN bus in the Linux kernel</text>
+  </g>
+  <circle class="dot" r="6" cx="180" cy="384"><animate attributeName="cx" values="180;780" dur="1.6s" repeatCount="indefinite"/></circle>
+  <circle class="dot" r="6" cx="780" cy="384"><animate attributeName="cx" values="780;180" dur="1.6s" begin=".8s" repeatCount="indefinite"/></circle>
+
+  <!-- below the bus -->
+  <line class="ln" x1="150" y1="388" x2="150" y2="488" id="cab-l"/>
+  <line class="ln dash" x1="500" y1="446" x2="500" y2="488" marker-end="url(#ar)"/>
+  <text class="m" x="512" y="472">listens</text>
+  <line class="ln" x1="620" y1="545" x2="702" y2="545" marker-end="url(#ar)"/>
+  <text class="m" x="661" y="535" text-anchor="middle">files</text>
+
+  <g class="node" data-id="cab" tabindex="0" role="button" id="cab">
+    <rect class="box" x="30" y="488" width="250" height="110" rx="10"/>
+    <text class="t" x="50" y="522">Cab in the browser</text>
+    <text class="s" x="50" y="548">open-crane · a person at</text>
+    <text class="s" x="50" y="570">the levers, gauges from the bus</text>
+  </g>
+  <g class="node" data-id="oracle" tabindex="0" role="button">
+    <rect class="box" x="380" y="488" width="240" height="110" rx="10"/>
+    <text class="t" x="400" y="522">Oracle</text>
+    <text class="s" x="400" y="548">open-tick · grades by frames</text>
+    <text class="pass" x="400" y="580">PASS 8 of 8</text>
+  </g>
+  <g class="node" data-id="rig" tabindex="0" role="button">
+    <rect class="box" x="704" y="488" width="266" height="110" rx="10"/>
+    <text class="t" x="724" y="522">Replay in the browser</text>
+    <text class="s" x="724" y="548">open-rig · speeds, gauges,</text>
+    <text class="s" x="724" y="570">each criterion's verdict</text>
+  </g>
+</svg>
+
+  <figcaption>Every box is a node on one CAN bus, or a file it leaves behind.</figcaption>
+  </figure>
+  <aside class="panel" aria-live="polite">
+    <h3 id="p-t">Your firmware</h3>
+    <p class="who" id="p-who">you write this</p>
+    <p id="p-x"></p>
+    <p class="sw" id="p-sw"></p>
+    <p id="p-l"></p>
+  </aside>
+  </div>
+</section>
+
+<section class="full" id="projects">
+  <h2>Four projects, one job each</h2>
+  <div class="s-projects">
+    <div class="proj"><h3><a href="../open-tick/">open-tick</a></h3><p>The clock, the test scripts and the referee. Every machine shares it.</p></div>
+    <div class="proj"><h3><a href="../open-crank/">open-crank</a></h3><p>The diesel engine, the machines around it, and a reference controller to learn from.</p></div>
+    <div class="proj"><h3><a href="../open-crane/">open-crane</a></h3><p>The crane in a physics engine, and the cab in your browser.</p></div>
+    <div class="proj"><h3><a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a></h3><p>The replay: open a run in the browser and see what happened and why.</p></div>
+  </div>
+</section>
+<section class="full">
+  <h2>Where every fact on this page comes from</h2>
+  <ul class="sources">
+    <li>Versions: open-crank v1.3.0, open-tick v0.6.0, open-crane v0.4.1, open-rig v0.5.</li>
+    <li>Step 4: open-crane's <a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/main/docs/cab.md">cab</a>; the picture is the one on <a href="../open-crane/">open-crane's page</a>.</li>
+    <li>Step 5: open-crank's <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/measurements/2026-12-19-bus-off/README.md">bus-off measurement</a> on the Level 1 board.</li>
+    <li>Step 6: the frame log of <code>scenarios/hoist_step.csv</code> at open-crank v1.3.0, rows 4257 and 4262; the fields and scales of <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/v1.3.0/open-crank.dbc">open-crank.dbc</a>.</li>
+    <li>Step 7: the criteria of <code>hoist_step</code> in open-crank's <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/v1.3.0/docs/acceptance.md">acceptance.md</a> (H3: the pump at 0 within 100 ms of the release); the picture is open-crank's <a href="https://github.com/Open-Heavy-Machinery/open-crank/blob/main/docs/images/hoist-in-open-rig.png">README image</a>.</li>
+    <li>Step 9: the crane against the board, all eight scenarios passed, each step late by at most 0.25 ms at p99: open-crane's <a href="https://github.com/Open-Heavy-Machinery/open-crane/blob/v0.4.1/docs/measurements/2026-12-08-board-cosim/README.md">board measurement</a>.</li>
+  </ul>
+</section>
+</main>
+  <footer>
+    <div class="wrap">
+      <span>Open Heavy Machinery · <a href="https://github.com/Open-Heavy-Machinery/open-heavy-machinery.github.io/blob/main/LICENSE">Apache-2.0</a></span>
+      <span><a href="../assets/logo/">Logo and colours</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">Viewer</a> · <a href="https://open-heavy-machinery.github.io/open-wiki/">Wiki</a> · <a href="https://open-heavy-machinery.github.io/open-wiki/demos/">Demos</a> · <a href="https://github.com/Open-Heavy-Machinery">github.com/Open-Heavy-Machinery</a></span>
+      <p class="disclaimer">Tools for practice, development and regression testing: not certified, and never to be connected to real machinery. Not affiliated with Liebherr, MAN Energy Solutions or Mitsui E&amp;S; engine designations are used nominatively to identify the class of engine being modelled. SAE J1939 is a paywalled standard; no specification text is redistributed.</p>
+    </div>
+  </footer>
+<script>
+{
+const G = 'https://github.com/Open-Heavy-Machinery/';
+const labels = {
+  sil: { fwr: "the machine's controller", fww: 'a Linux process, plain C', bus: 'vcan0 · a virtual CAN bus in the Linux kernel',
+         m1: 'TSC1  "run at 1500 rpm"  →', m2: '←  EEC1  "running at 1500 rpm"',
+         et: 'Diesel engine + hydraulics', es: 'open-crank · answers in J1939', ct: 'Crane physics in MuJoCo', cs: 'open-crane · in lockstep, every 10 ms' },
+  l1:  { fwr: "the machine's controller", fww: 'on a NUCLEO-G431KB board', bus: 'can0 · real wires and a USB-CAN adapter',
+         m1: 'TSC1  "run at 1500 rpm"  →', m2: '←  EEC1  "running at 1500 rpm"',
+         et: 'Diesel engine + hydraulics', es: 'open-crank · answers in J1939', ct: 'Crane physics in MuJoCo', cs: 'open-crane · in lockstep, every 10 ms' },
+  l2:  { fwr: "the engine's own ECU", fww: 'on a NUCLEO-G431KB board', bus: "can0 · real wires, plus the engine's pins",
+         m1: 'EEC1  "running at 1500 rpm"  →', m2: '←  TSC1  "run at 1500 rpm"',
+         et: 'Engine physics', es: 'open-crank · crank, cylinders, combustion', ct: 'Machine controller', cs: "open-crank's reference, simulated" }
+};
+const info = {
+  fw: { t: 'Your firmware', who: 'you write this',
+    x: { sil: "Plain C that decides what the machine does: it reads the operator's levers and asks the engine for speed. Here it is an ordinary Linux process that opens a CAN socket, the way any program opens a network socket.",
+         l1: 'The same C source, cross-compiled for an STM32 microcontroller on a NUCLEO-G431KB board, wired to the bus through a CAN transceiver. Nothing else in the picture changes.',
+         l2: "Now your firmware is the controller inside the engine. It reads the crankshaft's 60−2 tooth wheel and the cam, works out where each piston is, and fires six injectors at the right angle. Fire at the wrong angle and the simulated engine does not run." },
+    sw: 'In software terms: the client under test.', l: [G + 'open-crank/blob/main/docs/guide.md', 'open-crank: the guide'] },
+  bus: { t: 'The CAN bus, speaking J1939', who: 'the wire in between',
+    x: { sil: 'CAN is the network inside every truck, tractor and crane; J1939 is the message set heavy vehicles agree on. TSC1 means "run at this speed", EEC1 means "this is my speed". Here the bus is vcan0, a virtual CAN interface in the Linux kernel (SocketCAN): the frames are real kernel frames, and candump vcan0 shows them the way tcpdump shows packets.',
+         l1: 'Real wires: the board\'s transceiver on one end, a USB-CAN adapter on the PC (can0) on the other. Same frames, same scenario, same criteria as on the laptop.',
+         l2: 'Two links now. CAN carries the machine controller\'s requests (TSC1 in, EEC1 out). The engine\'s own pins go through an FPGA, which turns the simulated crank angle into a 60−2 wheel and a cam and captures every injection.' },
+    sw: 'In software terms: loopback networking, but CAN, and the same protocol on real wires.', l: [G + 'open-crank/blob/main/docs/bus-interface.md', 'open-crank: the bus contract'] },
+  engine: { t: 'The simulated engine', who: 'open-crank',
+    x: { sil: 'A heavy-duty diesel that answers back: speed, torque, fuel, temperatures, its own simulated ECU, and the hydraulic pumps it drives. It replies over J1939 the way a real engine does.',
+         l1: 'A heavy-duty diesel that answers back, now to a real board: speed, torque, fuel, temperatures, and the hydraulic pumps it drives.',
+         l2: 'Only the physics: the crank turns at the speed the plant computes, one step per millisecond, and each injection your ECU makes burns in its cylinder if it landed in that cylinder\'s window.' },
+    sw: 'In software terms: the mock server.', l: [G + 'open-crank', 'open-crank on GitHub'] },
+  crane: { t: 'The crane, in a physics engine', who: 'open-crane',
+    x: { sil: 'The crane\'s mechanics in MuJoCo, a physics engine: boom, hoist, slewing, the hook swaying. Every 10 ms the rest waits for its answer, so the whole run keeps one simulated clock.',
+         l1: 'The same MuJoCo crane, against the real board in real time. Measured: all eight crane scenarios pass every criterion, each step late by at most 0.25 ms (p99).',
+         l2: 'At this level open-crank\'s own reference controller plays the machine and asks your ECU for speed. The MuJoCo crane does not run with Level 2 yet (planned).' },
+    sw: 'In software terms: a dependency you would never run on your desk for real.', l: [G + 'open-crane', 'open-crane on GitHub'] },
+  clock: { t: 'Clock, scenarios, faults', who: 'open-tick',
+    x: { all: 'One simulated clock for everything, and scenarios as data: a CSV script of what the operator does and when, and which faults to inject, such as frames lost, delayed or corrupted.' },
+    sw: 'In software terms: a test harness with a fake clock and fault injection.', l: [G + 'open-tick', 'open-tick on GitHub'] },
+  fpga: { t: 'The FPGA bridge', who: 'open-tick',
+    x: { all: 'A Tang Nano 20K turns the simulated crank angle into the electrical signals a real engine\'s sensors give, and timestamps every injector pulse your ECU fires. Its clock paces the run at 1 ms per step.' },
+    sw: 'In software terms: a hardware adapter that makes a simulation look like a physical device.', l: [G + 'open-tick', 'open-tick on GitHub'] },
+  cab: { t: 'The cab in the browser', who: 'open-crane',
+    x: { sil: 'A person drives the crane from a web page: levers, throttle, and the cab\'s gauges read from the bus. The cab is a node on the bus, just like the controller.',
+         l1: 'Shown on the virtual bus. Here the scenario plays the operator instead.',
+         l2: 'Shown on the virtual bus. Here the scenario plays the operator instead.' },
+    sw: 'In software terms: a UI client on the same network.', l: [G + 'open-crane/blob/main/docs/cab.md', 'open-crane: the cab'] },
+  oracle: { t: 'The oracle', who: 'open-tick',
+    x: { all: 'It grades your firmware only by the frames it sends. One criterion reads, for example: "the pump command is back to zero within 20 ms of the lever release". The same criteria apply in memory, on the virtual bus and on a board.' },
+    sw: 'In software terms: assertions on network traffic.', l: [G + 'open-tick', 'open-tick on GitHub'] },
+  rig: { t: 'The replay in the browser', who: 'open-rig',
+    x: { all: 'Open the run\'s files in a web page: speeds and pressures over time, the instrument cluster rebuilt from the frames, and each criterion\'s verdict. Nothing is installed, and no file leaves your computer.' },
+    sw: 'In software terms: a trace viewer for a test run.', l: ['https://open-heavy-machinery.github.io/open-rig/', 'Open open-rig'] }
+};
+const $ = id => document.getElementById(id);
+let mode = 'sil', sel = 'fw';
+
+function show(){
+  const n = info[sel], x = n.x[mode] || n.x.all;
+  $('p-t').textContent = n.t;
+  $('p-who').textContent = n.who;
+  $('p-x').textContent = x;
+  $('p-sw').textContent = n.sw;
+  const a = document.createElement('a'); a.href = n.l[0]; a.textContent = n.l[1] + ' →';
+  $('p-l').replaceChildren(a);
+  document.querySelectorAll('.node').forEach(g => g.classList.toggle('sel', g.dataset.id === sel));
+}
+function setMode(m){
+  mode = m; const L = labels[m];
+  $('fw-r').textContent = L.fwr; $('fw-w').textContent = L.fww; $('bus-s').textContent = L.bus;
+  $('msg1').textContent = L.m1; $('msg2').textContent = L.m2;
+  $('engine-t').textContent = L.et; $('engine-s').textContent = L.es;
+  $('crane-t').textContent = L.ct; $('crane-s').textContent = L.cs;
+  $('pins').classList.toggle('hide', m !== 'l2');
+  $('cab').classList.toggle('off', m !== 'sil'); $('cab-l').classList.toggle('off', m !== 'sil');
+  document.querySelectorAll('.modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === m));
+  if (sel === 'fpga' && m !== 'l2') sel = 'fw';
+  show();
+}
+document.querySelectorAll('.modes button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+document.querySelectorAll('.node').forEach(g => {
+  g.addEventListener('click', () => { sel = g.dataset.id; show(); });
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel = g.dataset.id; show(); } });
+});
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.dot').forEach(d => d.remove());
+setMode('sil');
+}
+</script></body>
+</html>

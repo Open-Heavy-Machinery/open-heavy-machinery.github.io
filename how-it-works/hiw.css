@@ -1,0 +1,134 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* "How it works": the story in nine steps. Scoped under main.hiw, so the shared
+   classes of assets/site.css (.hero, .wrap, .lede, .chip...) are not touched.
+   Colours: orange (--accent) is your code, blue (--blue) the simulated machine. */
+
+main.hiw {
+  --line: #9198a1;
+  --blue: #4493f8;
+  --teal: #39c5bb;
+  --green: #56d364;
+  --pink: #f778ba;
+  --red: #f85149;
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 48px) 1.5rem;
+  overflow-x: clip;
+}
+main.hiw * { min-width: 0; }
+main.hiw p { margin: 0 0 12px; }
+main.hiw code { font-family: var(--mono); font-size: 0.92em; }
+
+/* ---------- opening ---------- */
+.hiw .s-hero { display: grid; gap: clamp(20px, 4vw, 48px); align-items: center; grid-template-columns: minmax(0, 1fr); padding-bottom: clamp(28px, 5vw, 56px); }
+@media (min-width: 900px) { .hiw .s-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.hiw .s-hero h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 14px; font-weight: 650; max-width: 18ch; }
+.hiw .s-lede { font-size: 17px; color: var(--muted); max-width: 64ch; }
+.hiw .shot img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border); display: block; }
+
+/* ---------- the steps ---------- */
+.hiw section.step { display: grid; gap: clamp(18px, 3.5vw, 44px); align-items: center; grid-template-columns: minmax(0, 1fr); padding-block: clamp(36px, 6vw, 72px); border-top: 1px solid var(--border); }
+@media (min-width: 900px) { .hiw section.step { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .hiw section.step.flip > div:first-child { order: 2; } }
+.hiw .step h2, .hiw .full h2 { font-size: clamp(24px, 3.2vw, 34px); line-height: 1.12; margin: 0 0 14px; max-width: 22ch; letter-spacing: -0.01em; }
+.hiw .step p { max-width: 58ch; }
+.hiw .num { font: 600 14px var(--sans); color: var(--accent); margin: 0 0 8px; }
+.hiw .aside { font-size: 15px; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 12px; }
+.hiw .full { padding-block: clamp(36px, 6vw, 72px); border-top: 1px solid var(--border); }
+.hiw .full > p { max-width: 64ch; margin: 0 0 18px; }
+.hiw .cap { font-size: 14px; color: var(--muted); margin-top: 8px; }
+
+/* ---------- line-art drawings ---------- */
+.hiw .ill { width: 100%; height: auto; display: block; }
+.ill .ic { fill: var(--accent); }
+.ill .wire { stroke: var(--accent); stroke-width: 4; fill: none; stroke-linecap: round; }
+.ill .dark { fill: #6e7681; }
+.ill .lbl { fill: var(--text); font: 600 14px var(--sans); }
+.ill .sm { fill: var(--muted); font: 13px var(--sans); }
+.ill .bubble { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+.ill .mono { fill: var(--text); font: 13px var(--mono); }
+.ill .screen { fill: #1c2b3a; stroke: var(--border); stroke-width: 2; }
+.ill .la { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; }
+.ill .lt { fill: none; stroke: var(--line); stroke-width: 0.8; }
+.ill .gl { stroke: var(--line); stroke-width: 1.2; }
+.ill .bgline { stroke: var(--bg); stroke-width: 2.4; fill: none; }
+.ill .lead { stroke: var(--muted); stroke-width: 1; }
+.ill .co { fill: var(--accent); }
+.ill .cb { fill: var(--blue); }
+.ill .board { fill: #22303c; stroke: var(--border); }
+
+/* ---------- step 5: the terminal ---------- */
+.hiw .term { background: var(--code-bg); color: var(--text); border-radius: 12px; padding: 16px 18px; font: 13px/1.7 var(--mono); overflow-x: auto; border: 1px solid var(--border); margin: 0; }
+.hiw .term .c { color: var(--muted); }
+.hiw .term .h { color: var(--accent); }
+
+/* ---------- step 6: one exchange, byte by byte ---------- */
+.hiw .trace { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: clamp(14px, 2.5vw, 24px); display: grid; gap: 22px; }
+.hiw .row .hdr { font: 13px var(--sans); color: var(--muted); margin: 0 0 6px; }
+.hiw .row .hdr b { color: var(--text); }
+.hiw .bytes { font: clamp(15px, 2.2vw, 20px)/1.4 var(--mono); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 0 0 10px; }
+.hiw .bytes span { white-space: nowrap; }
+.hiw .f-pr, .hiw .f-x { color: var(--muted); }
+.hiw .f-pgn { color: var(--teal); font-weight: 600; }
+.hiw .f-me { color: var(--accent); font-weight: 600; }
+.hiw .f-en { color: var(--blue); font-weight: 600; }
+.hiw .f-spd { color: var(--green); font-weight: 600; }
+.hiw .f-tq { color: var(--pink); font-weight: 600; }
+.hiw .sep { color: var(--border); }
+.hiw .notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 15px; }
+.hiw .notes li { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); gap: 10px; }
+@media (max-width: 600px) { .hiw .notes li { grid-template-columns: minmax(0, 1fr); gap: 0; margin-bottom: 6px; } }
+
+/* ---------- step 8: the ladder ---------- */
+.hiw .ladder { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .hiw .ladder { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hiw .rung { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.hiw .rung svg { margin-bottom: 10px; }
+.hiw .rung h3 { margin: 0 0 6px; font-size: 17px; }
+.hiw .rung p { margin: 0; font-size: 15px; color: var(--muted); }
+
+/* ---------- step 9: the interactive diagram ---------- */
+.hiw .modes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.hiw .modes button { font: inherit; font-size: 15px; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.hiw .modes button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
+.hiw .modes button:focus-visible, .hiw .node:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.hiw .dia-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.hiw figure { margin: 0; overflow-x: auto; }
+.hiw #dia { display: block; width: 100%; min-width: 640px; height: auto; }
+.hiw figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+#dia .box { fill: var(--surface); stroke: var(--border); stroke-width: 1.5; }
+#dia .yours .box { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-dim); }
+#dia .grp { fill: none; stroke: var(--blue); stroke-width: 1.5; stroke-dasharray: 6 6; }
+#dia .t { fill: var(--text); font: 600 17px var(--sans); }
+#dia .s { fill: var(--muted); font: 14px var(--sans); }
+#dia .m { fill: var(--muted); font: 13px var(--mono); }
+#dia .k { fill: var(--accent); font: 600 13px var(--sans); }
+#dia .kb { fill: var(--blue); font: 600 13px var(--sans); }
+#dia .msg { fill: var(--text); font: 13.5px var(--mono); }
+#dia .ln { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+#dia .dash { stroke-dasharray: 5 5; }
+#dia .bus { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; }
+#dia .dot { fill: var(--accent); }
+#dia .pass { fill: var(--ok); font: 600 15px var(--mono); }
+#dia .node { cursor: pointer; }
+#dia .node:hover .box { stroke: var(--accent); }
+#dia .node.sel .box { stroke: var(--accent); stroke-width: 3; }
+#dia .off { opacity: 0.38; }
+#dia .hide { display: none; }
+@media (prefers-reduced-motion: reduce) { #dia .dot { display: none; } }
+.hiw .panel { max-width: 760px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+.hiw .panel h3 { font-size: 19px; line-height: 1.25; margin: 0 0 4px; }
+.hiw .panel .who { font: 13px var(--mono); color: var(--accent); margin: 0 0 10px; }
+.hiw .panel .sw { font-size: 15px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 10px; }
+
+/* ---------- the four projects ---------- */
+.hiw .s-projects { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) { .hiw .s-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hiw .proj { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.hiw .proj h3 { margin: 0 0 4px; font: 600 17px var(--mono); }
+.hiw .proj h3 a { text-decoration: none; }
+.hiw .proj p { margin: 0; font-size: 15px; }
+.hiw .sources { font-size: 14px; color: var(--muted); max-width: 80ch; }
+.hiw .sources li { margin: 0 0 6px 1.2rem; }
+
+/* site.css gives every section a 5rem padding and a bottom rule */
+.hiw section { border-bottom: 0; }
