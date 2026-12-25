@@ -54,7 +54,7 @@
     <div class="org">
       <div class="wrap">
         <p>Open tools to practise and develop embedded control for machines you cannot keep at home, starting with heavy machinery.</p>
-        <p class="projects">Projects: <a href="../open-tick/">open-tick</a> · <a href="../open-crank/">open-crank</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a> · <a href="./" aria-current="page">open-crane</a> · <span class="soon">open-robots (planned)</span></p>
+        <p class="projects">Projects: <a href="../open-tick/">open-tick</a> · <a href="../open-crank/">open-crank</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a> · <a href="./" aria-current="page">open-crane</a> · <a href="https://github.com/Open-Heavy-Machinery/open-robots">open-robots</a></p>
       </div>
     </div>
 
@@ -217,7 +217,7 @@ slew_stop_sway        11 of 11   0.218 ms
         <div>
           <div class="kicker">// run it</div>
           <h2 id="start-h">From clone to a crane in a minute.</h2>
-          <p>CPython 3.10 to 3.12; CI runs on Ubuntu 22.04 and 24.04. The installer builds everything in <code>~/.cache/open-crane</code>, in its own venv, with MuJoCo and every dependency pinned by SHA-256, without sudo, and prints the Python to use.</p>
+          <p>CPython 3.10 to 3.12; CI runs on Ubuntu 22.04 and 24.04. The packages go into a standard virtual environment, with MuJoCo and every dependency pinned by SHA-256, without sudo. If your shell sets up ROS, run <code>unset PYTHONPATH</code> first.</p>
           <ul class="checklist">
             <li>Drive the crane, or press P for the pick-and-place demo.</li>
             <li>Replay one of open-crank's crane traces in the puppet view.</li>
@@ -230,11 +230,12 @@ slew_stop_sway        11 of 11   0.218 ms
           <div class="code-bar"><span>shell</span><button class="copy" type="button" data-copy="quickstart">copy</button></div>
 <pre id="quickstart"><span class="p">$ </span>git clone https://github.com/Open-Heavy-Machinery/open-crane.git
 <span class="p">$ </span>cd open-crane
-<span class="p">$ </span>PY=$(tools/install.sh)
+<span class="p">$ </span>python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+<span class="p">$ </span>pip install -r requirements.txt
 <span class="c"># drive it</span>
-<span class="p">$ </span>"$PY" drive_crane.py
+<span class="p">$ </span>python drive_crane.py
 <span class="c"># open-crank's crane, from one of its traces</span>
-<span class="p">$ </span>"$PY" ohm_view.py --trace tests/data/movements_light.trace.csv.gz</pre>
+<span class="p">$ </span>python ohm_view.py --trace tests/data/movements_light.trace.csv.gz</pre>
         </div>
       </div>
     </section>

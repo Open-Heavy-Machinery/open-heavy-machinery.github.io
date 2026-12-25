@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Render the two images of open-crane's page that its README does not have, offscreen (EGL).
 
-  PY=$(<open-crane>/tools/install.sh)            # open-crane's own installer: MuJoCo 3.17.0, pinned, no sudo
-  MUJOCO_GL=egl "$PY" tools/crane/render.py <open-crane checkout at v0.3.0> <out dir>
+  source <open-crane>/.venv/bin/activate         # open-crane's requirements.txt installed there: MuJoCo 3.17.0, pinned
+  MUJOCO_GL=egl python tools/crane/render.py <open-crane checkout at v0.3.0> <out dir>
 
 - boom60_sway.png: the peer's model (boom60.xml) stepped by open-crane's MjCrane, as in its test_cosim.py
   check 3: 15 t on 4 falls, luff 60 deg, boom 30 m, 20 m of hang; slewing 2 s at 0.12 rad/s, then stopped.

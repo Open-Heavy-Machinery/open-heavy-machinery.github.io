@@ -53,7 +53,7 @@
     <div class="org">
       <div class="wrap">
         <p>Open tools to practise and develop embedded control for machines you cannot keep at home, starting with heavy machinery.</p>
-        <p class="projects">Projects: <a href="./" aria-current="page">open-tick</a> · <a href="../open-crank/">open-crank</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a> · <a href="../open-crane/">open-crane</a> · <span class="soon">open-robots (planned)</span></p>
+        <p class="projects">Projects: <a href="./" aria-current="page">open-tick</a> · <a href="../open-crank/">open-crank</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a> · <a href="../open-crane/">open-crane</a> · <a href="https://github.com/Open-Heavy-Machinery/open-robots">open-robots</a></p>
       </div>
     </div>
 
@@ -260,7 +260,7 @@ otk_driver_init(&amp;d, kind, otk_ns_from_ms(<span class="v">10</span>));   <spa
               <li>CAN and CAN FD, in memory or on SocketCAN (v0.1)</li>
               <li>links that lose, delay, jitter or corrupt frames, or go bus-off, switched on and off by the scenario (v0.3, <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/docs/link-faults.md">link faults</a>)</li>
               <li>frame logs: every frame of a run with two times, the step that places it on the trace's axis and when it was on the bus, measured by a clock the file names, the kernel's on SocketCAN (v0.3.1, <a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/docs/frame-log-format.md">frame log format</a>)</li>
-              <li>UART for simple machines, from open-robots (when open-robots starts)</li>
+              <li>UART for simple machines (when open-robots needs it)</li>
               <li>open-tick carries the bytes; the application decides what they mean</li>
             </ul>
           </div>
@@ -268,7 +268,7 @@ otk_driver_init(&amp;d, kind, otk_ns_from_ms(<span class="v">10</span>));   <spa
             <h3>Signal-level transports <span class="chip now">Tang Nano 20K today</span></h3>
             <p>Edges, levels and registers, answered within a bit time. They live in the bridge, which the core feeds once per step.</p>
             <ul>
-              <li>rotary patterns: a 60−2 crank wheel and a cam from a 48-bit phase (v0.4); encoders are the same primitive (when open-robots starts)</li>
+              <li>rotary patterns: a 60−2 crank wheel and a cam from a 48-bit phase (v0.4); encoders are the same primitive (when open-robots needs them)</li>
               <li>pulse capture: six channels with their exact ticks, for injector timing (v0.4); PWM duty and direction later</li>
               <li>analog outputs: four sigma-delta channels (v0.4, not yet measured on a board)</li>
               <li>I²C and SPI slaves answered from a register map (when a sibling needs them)</li>
@@ -458,10 +458,10 @@ capture0,from_dut,capture,<span class="v">25</span>,37,,
           <p>Step the simulation in lockstep with an emulated microcontroller, so real firmware runs in the loop in CI without a board. Pulled by open-crank's Track R.</p>
         </div>
         <div class="side-track">
-          <div class="tl-head"><span class="tl-title">When a sibling starts</span><span class="chip">later</span></div>
-          <p>These keep their scope and exit criteria, and get a version number when open-robots, or another sibling application, actually starts. Until then nothing here is built.</p>
+          <div class="tl-head"><span class="tl-title">When a sibling needs them</span><span class="chip">later</span></div>
+          <p>These keep their scope and exit criteria. Each gets a version number when open-robots, or another sibling application, needs it. Until then it is not built.</p>
           <ul class="pending">
-            <li><strong>open-robots in SIL.</strong> One DC motor with an encoder, over a UART link through the host's serial port, and a written list of what the second machine forced to change.</li>
+            <li><strong>A serial transport.</strong> UART messages through the host's serial port. The first use planned is an IMU in open-robots.</li>
             <li><strong>Raspberry Pi Pico bridge.</strong> Quadrature outputs and PWM capture on real pins. Exit: a microcontroller closes a speed loop on four simulated motors from encoder edges, and moving between the Pico and the Tang Nano 20K changes only configuration.</li>
             <li><strong>Register-mapped slaves.</strong> I²C and SPI devices answered by the bridge from a register map the core updates each step. First device: an IMU for open-robots.</li>
           </ul>
