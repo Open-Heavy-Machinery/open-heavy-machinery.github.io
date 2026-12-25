@@ -18,7 +18,7 @@
   <meta property="og:image" content="https://open-heavy-machinery.github.io/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Open Heavy Machinery: open-tick v0.6.0, open-crank v1.3.0, open-rig v0.5 and open-crane v0.4.1, machines that answer back">
+  <meta property="og:image:alt" content="Open Heavy Machinery: open-tick v0.6.0, open-crank v1.3.0, open-rig v0.5, open-crane v0.4.1 and open-robots v0.1.0, machines that answer back">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="assets/site.css">
@@ -55,7 +55,7 @@
     <div class="org">
       <div class="wrap">
         <p>Open tools to practise and develop embedded control for machines you cannot keep at home, starting with heavy machinery.</p>
-        <p class="projects">Projects: <a href="open-tick/">open-tick</a> · <a href="open-crank/">open-crank</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a> · <a href="open-crane/">open-crane</a> · <span class="soon">open-robots (planned)</span></p>
+        <p class="projects">Projects: <a href="open-tick/">open-tick</a> · <a href="open-crank/">open-crank</a> · <a href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a> · <a href="open-crane/">open-crane</a> · <a href="https://github.com/Open-Heavy-Machinery/open-robots">open-robots</a></p>
       </div>
     </div>
 
@@ -86,7 +86,7 @@
             <li><a class="name" href="open-crank/">open-crank</a><span class="ver">v1.3.0</span><span class="state">● done</span><span class="what">A heavy-duty diesel that answers back: over J1939 to your machine controller, and on the pins to your own engine ECU. Plant, hydraulic load, two engines on one machine that find each other by J1939 address claiming, a marine two-stroke on its propeller, a ship's electrical plant with your power management system, your machine controller governing your engine ECU, a two-engine crane whose four movements share one pump, and the faults to test against. From 1.0.0 an embedded control API kept under semantic versioning; from 1.1.0 the crane's mechanics computed by MuJoCo, a physics engine it does not write, in lockstep behind the load port. Runs on open-tick.</span></li>
             <li><a class="name" href="https://open-heavy-machinery.github.io/open-rig/">open-rig</a><span class="ver">v0.5</span><span class="state">● done</span><span class="what">A static browser viewer for open-tick traces: one trace, or two on the same time axis, with the oracle's verdicts drawn over them and the bus beside them, every frame decoded with a DBC, J1939 included. Its cluster strip shows what the cab's instruments would show, read from the bus, and a play head replays the run. It draws the machine too, as a chain of joints read from the trace. <a href="https://open-heavy-machinery.github.io/open-rig/">Open it in your browser</a>; nothing is uploaded.</span></li>
             <li><a class="name" href="open-crane/">open-crane</a><span class="ver">v0.4.1</span><span class="state">● done</span><span class="what">A mobile crane in MuJoCo, a physics engine the family does not write. It shows open-crank's crane moving, live from the bus or from a trace, and computes that crane's mechanics as a peer in lockstep with open-crank's bench, the hydraulics and the controller staying open-crank's. A controller on a board has run against it in real time, and a cab in your browser operates it through the bus. Drive its own crane too, with the keyboard.</span></li>
-            <li><span class="name">open-robots</span><span class="ver">—</span><span class="state planned">○ future, after open-crank</span><span class="what">DC motors, encoders and IMUs for robot firmware, on open-tick, with no J1939.</span></li>
+            <li><a class="name" href="https://github.com/Open-Heavy-Machinery/open-robots">open-robots</a><span class="ver">v0.1.0</span><span class="state">● done</span><span class="what">A four-wheel mecanum robot in MuJoCo that moves because a controller commands its motors over CAN: four simulated ODrive S1 on one bus, with no J1939. It runs on the same open-tick as open-crank. No sensors yet, and no comparison with a real robot.</span></li>
           </ul>
           <figcaption class="term-foot" id="board-caption">When open-tick was extracted from open-crank, all six of open-crank's scenarios kept byte-identical traces, checked in CI on <a href="https://github.com/Open-Heavy-Machinery/open-crank/pull/1">open-crank#1</a>.</figcaption>
         </figure>
@@ -119,7 +119,7 @@
       <div class="wrap">
         <div class="kicker">// the family</div>
         <h2 id="projects-h">One core, and the machines that run on it.</h2>
-        <p class="intro">Each machine is its own project with its own physics and protocols. What they share lives in open-tick, and nothing is moved there until a second machine needs it. <strong>open-crank is the priority.</strong> open-tick grows only when open-crank needs it; sibling applications such as open-robots come later. A machine can also live in a 3D engine, in a project of its own: open-crane is the first.</p>
+        <p class="intro">Each machine is its own project with its own physics and protocols. What they share lives in open-tick, and nothing is moved there until a second machine needs it. open-tick grows only when an application needs it. What is being built now is on the <a href="https://github.com/orgs/Open-Heavy-Machinery/projects/1">public roadmap</a>. A machine can also live in a 3D engine, in a project of its own: open-crane is the first.</p>
         <div class="family">
           <article class="project">
             <div class="top"><span class="pname">open-tick</span><span class="chip now">v0.6.0 done</span></div>
@@ -172,21 +172,22 @@
               <li>deterministic: one run's states identical byte for byte on the maintainer's machine and on CI's two Ubuntu versions</li>
               <li>on the board: open-crank's reference controller against MuJoCo in real time, 101 of 101 criteria, each step at most 2.6 ms late</li>
               <li>the virtual cab: operate open-crank's crane from a page in your browser, a node of its own on the CAN bus, with the instruments a cab shows</li>
-              <li>a reproducible installer: everything in <code>~/.cache</code>, pinned by SHA-256, no sudo</li>
+              <li>a reproducible setup: MuJoCo and every package pinned by SHA-256, in a standard Python virtual environment</li>
             </ul>
             <div class="links"><a class="main" href="open-crane/">open-crane</a><a href="https://github.com/Open-Heavy-Machinery/open-crane">GitHub</a></div>
           </article>
-          <article class="project planned">
-            <div class="top" style="flex-wrap: wrap"><span class="pname">open-robots</span><span class="chip">future, after open-crank</span></div>
-            <h3>Motors, encoders and IMUs for robot firmware.</h3>
+          <article class="project">
+            <div class="top"><span class="pname">open-robots</span><span class="chip now">v0.1.0 done</span></div>
+            <h3>Robots that move when you command their motors.</h3>
             <p>The second machine on open-tick, and the one that proves the core is not a diesel in disguise.</p>
             <ul>
-              <li>first: one DC motor with an encoder, over UART</li>
-              <li>then: four motors on a Raspberry Pi Pico bridge</li>
-              <li>your timers and interrupts count the simulated edges</li>
-              <li>no J1939, no engine: a different world on the same core</li>
+              <li>a four-wheel mecanum base in MuJoCo, with every roller modelled</li>
+              <li>four simulated ODrive S1 on one CAN bus, their messages compared in CI with the code ODrive publishes</li>
+              <li>within 5 % of the speed asked, forward, sideways and turning, graded by open-tick's oracle</li>
+              <li>your controller, or the reference one, on <code>vcan</code></li>
+              <li><em>planned:</em> sensors, then Gazebo, and later motors on the pins</li>
             </ul>
-            <div class="links"><a href="https://github.com/Open-Heavy-Machinery/open-tick/blob/main/ROADMAP.md">See open-tick's roadmap</a></div>
+            <div class="links"><a class="main" href="https://github.com/Open-Heavy-Machinery/open-robots">GitHub</a><a href="https://github.com/Open-Heavy-Machinery/open-robots/blob/main/ROADMAP.md">Roadmap</a></div>
           </article>
         </div>
       </div>
@@ -202,7 +203,7 @@
           <figure class="diagram">
             <svg viewBox="0 0 720 410" role="img" aria-labelledby="fit-title fit-desc">
               <title id="fit-title">How the projects fit together</title>
-              <desc id="fit-desc">At the top, applications: open-crank, open-robots (planned) and your own. They run on open-tick, which provides the clock, scenarios, traces and drivers. open-tick reaches the device under test through bridges: in-memory, SocketCAN and a Tang Nano 20K, which works on pins, today; a Raspberry Pi Pico comes later. At the bottom, your microcontroller.</desc>
+              <desc id="fit-desc">At the top, applications: open-crank, open-robots and your own. They run on open-tick, which provides the clock, scenarios, traces and drivers. open-tick reaches the device under test through bridges: in-memory, SocketCAN and a Tang Nano 20K, which works on pins, today; a Raspberry Pi Pico comes later. At the bottom, your microcontroller.</desc>
               <defs>
                 <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8b949e"/></marker>
               </defs>
@@ -210,9 +211,9 @@
               <rect class="box" x="10" y="10" width="220" height="62" rx="9"/>
               <text class="t" x="26" y="37">open-crank</text>
               <text class="s" x="26" y="57">diesel · J1939 · engine ECU</text>
-              <rect class="box-plan" x="250" y="10" width="220" height="62" rx="9"/>
-              <text class="t-muted" x="266" y="37">open-robots</text>
-              <text class="plan" x="266" y="57">planned · motors · encoders</text>
+              <rect class="box" x="250" y="10" width="220" height="62" rx="9"/>
+              <text class="t" x="266" y="37">open-robots</text>
+              <text class="s" x="266" y="57">mecanum base · motors on CAN</text>
               <rect class="box-plan" x="490" y="10" width="220" height="62" rx="9"/>
               <text class="t-muted" x="506" y="37">your machine</text>
               <text class="plan" x="506" y="57">bring your own physics</text>
@@ -260,7 +261,7 @@
             </div>
             <div class="level">
               <h3>On the pins <span class="chip now">today</span></h3>
-              <p>The bridge turns the plant's state into edges your timers and interrupts count, and captures the pulses your firmware sends back: a 60−2 crank and a cam on a Tang Nano 20K today, encoders on a Pico when open-robots starts. The plant stays on a CPU; the bridge keeps the timing.</p>
+              <p>The bridge turns the plant's state into edges your timers and interrupts count, and captures the pulses your firmware sends back: a 60−2 crank and a cam on a Tang Nano 20K today, encoders on a Pico when open-robots needs them. The plant stays on a CPU; the bridge keeps the timing.</p>
             </div>
             <div class="level">
               <h3>How faithful it is <span class="chip now">today</span></h3>
@@ -302,7 +303,7 @@
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.4</span><span class="tl-title">Tang Nano 20K bridge</span><span class="chip now">done</span></div><p>A 60−2 crank and a cam, six injector captures and analog outputs on the pins, the bridge's oscillator as the clock, a budget of every run, and the first fidelity contract. open-crank's Level 2 runs on it.</p></li>
               <li class="done"><div class="tl-head"><span class="tl-ver">v0.5</span><span class="tl-title">Profiles</span><span class="chip now">done</span></div><p>Machines described in reviewable YAML, compiled to C, with the provenance of every value checked. Parameters and wiring, never equations. open-crank v0.5's machines are profiles.</p></li>
               <li><div class="tl-head"><span class="tl-ver">Track R</span><span class="tl-title">Renode virtual-time driver</span></div><p>Firmware in the loop in CI, without a board, in parallel. Pulled by open-crank's Track R.</p></li>
-              <li><div class="tl-head"><span class="tl-title">When a sibling starts</span></div><p>open-robots in SIL, a Raspberry Pi Pico bridge and register-mapped slaves. They get a version number when open-robots starts; until then nothing is built.</p></li>
+              <li><div class="tl-head"><span class="tl-title">When a sibling needs them</span></div><p>A serial transport, a Raspberry Pi Pico bridge and register-mapped slaves. Each gets a version number when open-robots needs it; until then it is not built. open-robots v0.1.0 needed no change in open-tick.</p></li>
             </ol>
           </div>
           <div class="lane">
